@@ -1,0 +1,30 @@
+name: codestep_mvp
+description: A bilingual offline-first Python and Java learning MVP.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  cloud_firestore: ^6.7.1
+  firebase_auth: ^6.5.6
+  firebase_core: ^4.12.1
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/courses.json
+    - assets/data/python_courses.json
+    - assets/data/python_foundation_expansion.json
+    - assets/data/python_advanced_courses.json

@@ -1,0 +1,229 @@
+{
+  "courses": [
+    {
+      "id":"python_13","language":"Python","track":"foundation","stage":"基础强化","level":"基础 / Foundation","durationMinutes":15,
+      "titleZh":"嵌套数据结构","titleEn":"Nested Data Structures","summaryZh":"组合列表和字典表示真实数据。","summaryEn":"Combine lists and dictionaries to model real data.",
+      "objectivesZh":["读取嵌套值","安全遍历复杂数据"],"objectivesEn":["Read nested values","Traverse complex data safely"],
+      "contentZh":["真实程序常用“字典中包含列表、列表中包含字典”的结构。逐层使用键和索引即可读取数据。","处理嵌套结构时先确认每一层的数据类型，并用有意义的变量名拆分长表达式。"],"contentEn":["Real programs often nest lists inside dictionaries and dictionaries inside lists. Read values one key or index at a time.","Check the type at every level and split long expressions into clearly named variables."],
+      "example":"students = [{\"name\": \"Ana\", \"scores\": [80, 92]}]\nprint(students[0][\"scores\"][1])",
+      "quizzes":[
+        {"id":"py13_q1","type":"single","difficulty":1,"skillTag":"嵌套结构","questionZh":"示例代码输出什么？","questionEn":"What does the example print?","optionsZh":["Ana","80","92","scores"],"optionsEn":["Ana","80","92","scores"],"options":[],"answer":"","answerIndex":2,"explanationZh":"依次进入第一个学生、scores列表和索引1。","explanationEn":"It reads the first student, scores, then index 1."},
+        {"id":"py13_q2","type":"fill","difficulty":2,"skillTag":"嵌套结构","questionZh":"读取姓名：students[0][\"____\"]","questionEn":"Read the name: students[0][\"____\"]","options":[],"answer":"name","answers":["name"],"explanationZh":"姓名保存在 name 键。","explanationEn":"The name is stored under the name key."}
+      ]
+    },
+    {
+      "id":"python_14","language":"Python","track":"foundation","stage":"基础强化","level":"基础 / Foundation","durationMinutes":15,
+      "titleZh":"enumerate 与 zip","titleEn":"enumerate and zip","summaryZh":"同时遍历序号或多个序列。","summaryEn":"Iterate with positions or across multiple sequences.",
+      "objectivesZh":["用enumerate取得索引","用zip配对数据"],"objectivesEn":["Get indices with enumerate","Pair data with zip"],
+      "contentZh":["enumerate(items, start=1) 在遍历元素时同时产生序号，比手动维护计数器更安全。","zip(a, b) 将多个序列按位置配对，并在最短序列结束时停止。"],"contentEn":["enumerate(items, start=1) produces positions and values without a manual counter.","zip(a, b) pairs sequences by position and stops at the shortest sequence."],
+      "example":"names = [\"Ana\", \"Bo\"]\nscores = [90, 85]\nfor number, pair in enumerate(zip(names, scores), start=1):\n    print(number, pair)",
+      "quizzes":[
+        {"id":"py14_q1","type":"single","difficulty":1,"skillTag":"遍历","questionZh":"enumerate 默认从哪个序号开始？","questionEn":"What index does enumerate use by default?","optionsZh":["0","1","-1","由列表决定"],"optionsEn":["0","1","-1","It depends"],"options":[],"answer":"","answerIndex":0,"explanationZh":"默认起始索引是0。","explanationEn":"The default start is 0."},
+        {"id":"py14_q2","type":"single","difficulty":2,"skillTag":"遍历","questionZh":"zip([1,2],[\"a\"])产生几对数据？","questionEn":"How many pairs does zip([1,2],[\"a\"]) produce?","optionsZh":["0","1","2","3"],"optionsEn":["0","1","2","3"],"options":[],"answer":"","answerIndex":1,"explanationZh":"zip在最短序列结束时停止。","explanationEn":"zip stops with the shortest sequence."}
+      ]
+    },
+    {
+      "id":"python_15","language":"Python","track":"foundation","stage":"基础强化","level":"基础 / Foundation","durationMinutes":15,
+      "titleZh":"参数解包","titleEn":"Argument Unpacking","summaryZh":"使用 * 和 ** 灵活传递数据。","summaryEn":"Pass data flexibly with * and **.",
+      "objectivesZh":["解包序列参数","解包字典关键字参数"],"objectivesEn":["Unpack sequence arguments","Unpack keyword arguments"],
+      "contentZh":["调用函数时，*values 会把序列拆成位置参数；**options 会把字典拆成关键字参数。","定义中的 *args 收集多余位置参数，**kwargs 收集多余关键字参数。应只在确实需要灵活接口时使用。"],"contentEn":["During a call, *values expands positional arguments and **options expands keyword arguments.","In definitions, *args collects extra positional arguments and **kwargs collects extra keywords. Use them when flexibility is truly needed."],
+      "example":"def greet(name, message=\"Hello\"):\n    print(message, name)\ndata = {\"name\": \"Mina\", \"message\": \"Welcome\"}\ngreet(**data)",
+      "quizzes":[
+        {"id":"py15_q1","type":"single","difficulty":2,"skillTag":"函数参数","questionZh":"**data 要求 data 通常是什么？","questionEn":"What is data normally when using **data?","optionsZh":["字符串","字典","整数","集合"],"optionsEn":["String","Dictionary","Integer","Set"],"options":[],"answer":"","answerIndex":1,"explanationZh":"双星号按键值解包关键字参数。","explanationEn":"Double star expands key-value keyword arguments."},
+        {"id":"py15_q2","type":"fill","difficulty":2,"skillTag":"函数参数","questionZh":"收集额外位置参数：def f(____):","questionEn":"Collect extra positional arguments: def f(____):","options":[],"answer":"*args","answers":["*args"],"explanationZh":"*args收集额外位置实参。","explanationEn":"*args collects extra positional arguments."}
+      ]
+    },
+    {
+      "id":"python_16","language":"Python","track":"foundation","stage":"工具基础","level":"基础 / Foundation","durationMinutes":15,
+      "titleZh":"模块与 import","titleEn":"Modules and import","summaryZh":"把代码拆分到多个文件并复用标准库。","summaryEn":"Split code into files and reuse the standard library.",
+      "objectivesZh":["导入模块和成员","理解__name__入口保护"],"objectivesEn":["Import modules and members","Understand the __name__ guard"],
+      "contentZh":["一个 .py 文件就是模块。import math 后通过 math.sqrt() 使用成员；from math import sqrt 可直接使用 sqrt。","if __name__ == \"__main__\": 让测试或启动代码只在文件被直接运行时执行，导入时不会执行。"],"contentEn":["A .py file is a module. After import math, use math.sqrt(); from math import sqrt imports the name directly.","if __name__ == \"__main__\": runs startup code only when the file is executed directly."],
+      "example":"import math\nprint(math.sqrt(81))\nif __name__ == \"__main__\":\n    print(\"Started directly\")",
+      "quizzes":[
+        {"id":"py16_q1","type":"single","difficulty":1,"skillTag":"模块","questionZh":"import math 后如何计算平方根？","questionEn":"How do you calculate a square root after import math?","optionsZh":["sqrt(9)","math.sqrt(9)","math->sqrt(9)","import.sqrt(9)"],"optionsEn":["sqrt(9)","math.sqrt(9)","math->sqrt(9)","import.sqrt(9)"],"options":[],"answer":"","answerIndex":1,"explanationZh":"模块成员使用点号访问。","explanationEn":"Module members use dot access."},
+        {"id":"py16_q2","type":"single","difficulty":2,"skillTag":"模块","questionZh":"入口保护可避免导入模块时运行启动代码。","questionEn":"The main guard prevents startup code running on import.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":0,"explanationZh":"这是入口保护的主要用途。","explanationEn":"That is the purpose of the main guard."}
+      ]
+    },
+    {
+      "id":"python_17","language":"Python","track":"foundation","stage":"标准库","level":"基础 / Foundation","durationMinutes":15,
+      "titleZh":"math 与 random","titleEn":"math and random","summaryZh":"完成数学计算并生成可控随机数据。","summaryEn":"Perform math and generate controlled random data.",
+      "objectivesZh":["使用常用math函数","选择随机元素并设置种子"],"objectivesEn":["Use common math functions","Choose random values and set a seed"],
+      "contentZh":["math 提供 sqrt、ceil、floor、pi 等数学工具。random 提供 randint、choice 和 shuffle。","随机数适合游戏和测试数据，但不适合密码；测试中可用 random.seed() 获得可重复结果。"],"contentEn":["math provides sqrt, ceil, floor, and pi. random provides randint, choice, and shuffle.","Random values suit games and test data, not passwords. random.seed() makes tests reproducible."],
+      "example":"import math, random\nrandom.seed(7)\nprint(math.ceil(3.2))\nprint(random.randint(1, 6))",
+      "quizzes":[
+        {"id":"py17_q1","type":"single","difficulty":1,"skillTag":"标准库","questionZh":"math.ceil(3.2)结果是？","questionEn":"What is math.ceil(3.2)?","optionsZh":["3","3.2","4","5"],"optionsEn":["3","3.2","4","5"],"options":[],"answer":"","answerIndex":2,"explanationZh":"ceil向上取整。","explanationEn":"ceil rounds upward."},
+        {"id":"py17_q2","type":"single","difficulty":2,"skillTag":"随机数","questionZh":"random.randint(1,6)可能返回6。","questionEn":"random.randint(1,6) may return 6.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":0,"explanationZh":"randint的两端都包含。","explanationEn":"randint includes both endpoints."}
+      ]
+    },
+    {
+      "id":"python_18","language":"Python","track":"foundation","stage":"标准库","level":"基础 / Foundation","durationMinutes":15,
+      "titleZh":"日期与时间","titleEn":"Dates and Times","summaryZh":"创建、格式化并计算日期。","summaryEn":"Create, format, and calculate dates.",
+      "objectivesZh":["使用datetime和timedelta","解析与格式化日期"],"objectivesEn":["Use datetime and timedelta","Parse and format dates"],
+      "contentZh":["datetime 表示日期时间，date 表示日期，timedelta 表示时间差。日期对象支持加减计算。","strftime 将日期格式化为字符串，strptime 按格式解析字符串。真实系统还需明确时区。"],"contentEn":["datetime represents date and time, date represents a date, and timedelta represents a duration.","strftime formats values and strptime parses text. Real systems must also handle time zones explicitly."],
+      "example":"from datetime import date, timedelta\ntoday = date.today()\nnext_week = today + timedelta(days=7)\nprint(next_week.strftime(\"%Y-%m-%d\"))",
+      "quizzes":[
+        {"id":"py18_q1","type":"single","difficulty":1,"skillTag":"日期","questionZh":"表示时间间隔的类型是？","questionEn":"Which type represents a duration?","optionsZh":["date","datetime","timedelta","timegap"],"optionsEn":["date","datetime","timedelta","timegap"],"options":[],"answer":"","answerIndex":2,"explanationZh":"timedelta表示两个时间点之间的差。","explanationEn":"timedelta represents a duration."},
+        {"id":"py18_q2","type":"fill","difficulty":2,"skillTag":"日期","questionZh":"格式化日期的方法是 ____。","questionEn":"The method that formats a date is ____.","options":[],"answer":"strftime","answers":["strftime","strftime()"],"explanationZh":"strftime按格式生成字符串。","explanationEn":"strftime creates formatted text."}
+      ]
+    },
+    {
+      "id":"python_19","language":"Python","track":"foundation","stage":"文本处理","level":"基础 / Foundation","durationMinutes":20,
+      "titleZh":"正则表达式入门","titleEn":"Regular Expression Basics","summaryZh":"用模式查找和验证文本。","summaryEn":"Find and validate text with patterns.",
+      "objectivesZh":["理解常用模式符号","使用search和findall"],"objectivesEn":["Understand common pattern symbols","Use search and findall"],
+      "contentZh":["re 模块使用模式描述文本。\\d 表示数字，\\w 表示单词字符，+ 表示重复一次以上。原始字符串 r\"...\" 可减少反斜杠转义。","re.search 找第一个匹配，findall 返回所有匹配，fullmatch 要求整个字符串匹配。复杂验证不应盲目依赖难读的巨型正则。"],"contentEn":["The re module describes text patterns. \\d is a digit, \\w a word character, and + means one or more. Raw strings reduce escaping.","search finds a match, findall returns all matches, and fullmatch requires the entire string. Avoid unreadable giant patterns."],
+      "example":"import re\ntext = \"Scores: 80, 95\"\nprint(re.findall(r\"\\d+\", text))",
+      "quizzes":[
+        {"id":"py19_q1","type":"single","difficulty":1,"skillTag":"正则","questionZh":"\\d表示什么？","questionEn":"What does \\d represent?","optionsZh":["任意字符","数字","空白","字母"],"optionsEn":["Any character","Digit","Whitespace","Letter"],"options":[],"answer":"","answerIndex":1,"explanationZh":"\\d匹配单个数字。","explanationEn":"\\d matches a digit."},
+        {"id":"py19_q2","type":"single","difficulty":2,"skillTag":"正则","questionZh":"哪个函数要求整个字符串匹配？","questionEn":"Which function requires the whole string to match?","optionsZh":["search","findall","fullmatch","split"],"optionsEn":["search","findall","fullmatch","split"],"options":[],"answer":"","answerIndex":2,"explanationZh":"fullmatch验证完整字符串。","explanationEn":"fullmatch validates the entire string."}
+      ]
+    },
+    {
+      "id":"python_20","language":"Python","track":"foundation","stage":"数据文件","level":"基础 / Foundation","durationMinutes":20,
+      "titleZh":"CSV 数据","titleEn":"CSV Data","summaryZh":"安全读写表格型文本数据。","summaryEn":"Read and write tabular text safely.",
+      "objectivesZh":["使用csv.DictReader","正确处理换行和编码"],"objectivesEn":["Use csv.DictReader","Handle newlines and encoding"],
+      "contentZh":["CSV 用行和列保存表格数据。csv 模块会正确处理引号、逗号和换行，优于手动 split(',')。","DictReader 将每行映射为以表头为键的字典。写文件时通常使用 newline=\"\" 和 UTF-8 编码。"],"contentEn":["CSV stores tables as rows and columns. The csv module handles quoting and commas better than manual split(',').","DictReader maps each row to a dictionary keyed by headers. Use newline=\"\" and UTF-8 when writing."],
+      "example":"import csv\nwith open(\"scores.csv\", encoding=\"utf-8\", newline=\"\") as file:\n    for row in csv.DictReader(file):\n        print(row[\"name\"])",
+      "quizzes":[
+        {"id":"py20_q1","type":"single","difficulty":1,"skillTag":"CSV","questionZh":"哪个工具把CSV行读成字典？","questionEn":"Which tool reads CSV rows as dictionaries?","optionsZh":["csv.reader","csv.DictReader","json.load","dict.read"],"optionsEn":["csv.reader","csv.DictReader","json.load","dict.read"],"options":[],"answer":"","answerIndex":1,"explanationZh":"DictReader使用表头作为键。","explanationEn":"DictReader uses headers as keys."},
+        {"id":"py20_q2","type":"single","difficulty":2,"skillTag":"CSV","questionZh":"手动按逗号split总能正确解析CSV。","questionEn":"Splitting on commas always parses CSV correctly.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":1,"explanationZh":"带引号字段中也可能包含逗号。","explanationEn":"Quoted fields may contain commas."}
+      ]
+    },
+    {
+      "id":"python_21","language":"Python","track":"foundation","stage":"文件工具","level":"基础 / Foundation","durationMinutes":20,
+      "titleZh":"pathlib 文件管理","titleEn":"File Management with pathlib","summaryZh":"跨平台查找、创建和整理文件。","summaryEn":"Find, create, and organize files across platforms.",
+      "objectivesZh":["组合跨平台路径","遍历和筛选文件"],"objectivesEn":["Build portable paths","Traverse and filter files"],
+      "contentZh":["Path 对象使用 / 组合路径，避免手工处理 Windows 和其他系统的不同分隔符。","iterdir 遍历目录，glob(\"*.txt\") 按模式查找文件，suffix、stem 和 name 提供路径组成部分。"],"contentEn":["Path objects join paths with / without manually handling platform separators.","iterdir traverses a folder, glob filters names, and suffix, stem, and name expose path parts."],
+      "example":"from pathlib import Path\nfolder = Path(\"notes\")\nfolder.mkdir(exist_ok=True)\nfor path in folder.glob(\"*.txt\"):\n    print(path.stem)",
+      "quizzes":[
+        {"id":"py21_q1","type":"single","difficulty":1,"skillTag":"路径","questionZh":"哪个属性取得扩展名？","questionEn":"Which property gets a file extension?","optionsZh":["name","stem","suffix","parent"],"optionsEn":["name","stem","suffix","parent"],"options":[],"answer":"","answerIndex":2,"explanationZh":"suffix返回如.txt。","explanationEn":"suffix returns values such as .txt."},
+        {"id":"py21_q2","type":"fill","difficulty":2,"skillTag":"路径","questionZh":"查找所有.txt文件：folder.____(\"*.txt\")","questionEn":"Find all .txt files: folder.____(\"*.txt\")","options":[],"answer":"glob","answers":["glob","glob()"],"explanationZh":"glob按路径模式查找。","explanationEn":"glob matches path patterns."}
+      ]
+    },
+    {
+      "id":"python_22","language":"Python","track":"foundation","stage":"质量保证","level":"基础 / Foundation","durationMinutes":20,
+      "titleZh":"断言与基础测试","titleEn":"Assertions and Basic Tests","summaryZh":"通过自动检查保证函数行为。","summaryEn":"Verify function behavior with automated checks.",
+      "objectivesZh":["编写assert检查","理解测试的安排与边界"],"objectivesEn":["Write assert checks","Test normal cases and boundaries"],
+      "contentZh":["assert condition 用于验证开发期间应成立的假设。测试函数应安排输入、执行目标、断言结果。","好测试覆盖正常、边界和错误情况，且每次运行结果一致。assert 不能替代面向用户的输入验证。"],"contentEn":["assert condition verifies an assumption during development. A test arranges input, acts, then asserts the result.","Good tests cover normal, boundary, and error cases and remain deterministic. assert does not replace user validation."],
+      "example":"def add(a, b):\n    return a + b\nassert add(2, 3) == 5\nassert add(-1, 1) == 0",
+      "quizzes":[
+        {"id":"py22_q1","type":"single","difficulty":1,"skillTag":"测试","questionZh":"测试应覆盖哪些情况？","questionEn":"Which cases should tests cover?","optionsZh":["只有正常情况","正常、边界和错误情况","只有最大值","只测试一次"],"optionsEn":["Only normal","Normal, boundary, and errors","Only maximum","Run only once"],"options":[],"answer":"","answerIndex":1,"explanationZh":"多类情况共同发现缺陷。","explanationEn":"Different case types reveal defects."},
+        {"id":"py22_q2","type":"single","difficulty":2,"skillTag":"测试","questionZh":"assert适合替代所有用户输入验证。","questionEn":"assert should replace all user input validation.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":1,"explanationZh":"断言主要检查开发假设。","explanationEn":"Assertions primarily check developer assumptions."}
+      ]
+    },
+    {
+      "id":"python_23","language":"Python","track":"foundation","stage":"质量保证","level":"基础 / Foundation","durationMinutes":15,
+      "titleZh":"日志记录","titleEn":"Logging","summaryZh":"用结构化日志观察程序运行。","summaryEn":"Observe program behavior with structured logs.",
+      "objectivesZh":["选择日志级别","记录有用上下文"],"objectivesEn":["Choose log levels","Record useful context"],
+      "contentZh":["logging 比到处使用 print 更适合正式程序，可设置 DEBUG、INFO、WARNING、ERROR 和 CRITICAL 级别。","日志应包含排错需要的上下文，但不能记录密码、令牌和隐私数据。异常处可用 logger.exception 保留回溯。"],"contentEn":["logging is better than scattered print calls in production and supports DEBUG through CRITICAL levels.","Include debugging context but never secrets or private data. logger.exception preserves a traceback."],
+      "example":"import logging\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\nlogger.info(\"Application started\")",
+      "quizzes":[
+        {"id":"py23_q1","type":"single","difficulty":1,"skillTag":"日志","questionZh":"哪个级别适合普通运行信息？","questionEn":"Which level suits routine runtime information?","optionsZh":["DEBUG","INFO","ERROR","CRITICAL"],"optionsEn":["DEBUG","INFO","ERROR","CRITICAL"],"options":[],"answer":"","answerIndex":1,"explanationZh":"INFO记录重要的正常事件。","explanationEn":"INFO records notable normal events."},
+        {"id":"py23_q2","type":"single","difficulty":1,"skillTag":"日志","questionZh":"日志中可以安全记录密码。","questionEn":"Passwords are safe to put in logs.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":1,"explanationZh":"敏感信息不得写入日志。","explanationEn":"Secrets must never be logged."}
+      ]
+    },
+    {
+      "id":"python_24","language":"Python","track":"foundation","stage":"项目环境","level":"基础 / Foundation","durationMinutes":20,
+      "titleZh":"虚拟环境与 pip","titleEn":"Virtual Environments and pip","summaryZh":"隔离依赖并记录可重复环境。","summaryEn":"Isolate dependencies and record reproducible environments.",
+      "objectivesZh":["创建虚拟环境","安装并记录依赖"],"objectivesEn":["Create a virtual environment","Install and record dependencies"],
+      "contentZh":["虚拟环境让每个项目拥有独立包版本，避免项目之间冲突。使用 python -m venv .venv 创建。","pip install package 安装包，requirements.txt 可记录固定依赖。不要随意安装来源不明的包。"],"contentEn":["A virtual environment gives each project isolated package versions. Create one with python -m venv .venv.","pip installs packages and requirements.txt records dependencies. Do not install untrusted packages."],
+      "example":"# Terminal commands\npython -m venv .venv\npython -m pip install requests\npython -m pip freeze",
+      "quizzes":[
+        {"id":"py24_q1","type":"single","difficulty":1,"skillTag":"环境","questionZh":"虚拟环境主要解决什么问题？","questionEn":"What problem do virtual environments solve?","optionsZh":["网络速度","项目依赖冲突","代码缩进","文件命名"],"optionsEn":["Network speed","Dependency conflicts","Indentation","File naming"],"options":[],"answer":"","answerIndex":1,"explanationZh":"各项目可使用独立包版本。","explanationEn":"Projects can use independent package versions."},
+        {"id":"py24_q2","type":"fill","difficulty":1,"skillTag":"环境","questionZh":"Python包管理工具通常是 ____。","questionEn":"The usual Python package manager is ____.","options":[],"answer":"pip","answers":["pip"],"explanationZh":"pip安装和管理Python包。","explanationEn":"pip installs and manages Python packages."}
+      ]
+    },
+    {
+      "id":"python_25","language":"Python","track":"foundation","stage":"网络与数据","level":"基础 / Foundation","durationMinutes":20,
+      "titleZh":"HTTP API 入门","titleEn":"HTTP API Basics","summaryZh":"请求网络数据并处理状态码和JSON。","summaryEn":"Request web data and handle status codes and JSON.",
+      "objectivesZh":["理解GET和状态码","解析JSON响应并处理失败"],"objectivesEn":["Understand GET and status codes","Parse JSON and handle failures"],
+      "contentZh":["API 让程序通过 HTTP 交换数据。GET 读取资源，POST 常用于创建数据；2xx通常成功，4xx是请求问题，5xx是服务端问题。","requests.get 应设置 timeout，并在使用数据前检查状态。网络、格式和限流都可能失败，程序必须处理异常。"],"contentEn":["APIs exchange data over HTTP. GET reads resources and POST often creates them. 2xx generally succeeds, 4xx signals request problems, and 5xx server problems.","Set a timeout, check status before data use, and handle network, format, and rate-limit failures."],
+      "example":"import requests\nresponse = requests.get(\"https://api.example.com/items\", timeout=10)\nresponse.raise_for_status()\ndata = response.json()",
+      "quizzes":[
+        {"id":"py25_q1","type":"single","difficulty":1,"skillTag":"API","questionZh":"哪类状态码通常表示成功？","questionEn":"Which status-code family generally indicates success?","optionsZh":["1xx","2xx","4xx","5xx"],"optionsEn":["1xx","2xx","4xx","5xx"],"options":[],"answer":"","answerIndex":1,"explanationZh":"2xx表示成功处理。","explanationEn":"2xx indicates successful handling."},
+        {"id":"py25_q2","type":"single","difficulty":2,"skillTag":"API","questionZh":"网络请求应设置timeout。","questionEn":"Network requests should set a timeout.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":0,"explanationZh":"超时可避免程序无限等待。","explanationEn":"Timeouts prevent endless waiting."}
+      ]
+    },
+    {
+      "id":"python_26","language":"Python","track":"foundation","stage":"数据存储","level":"基础 / Foundation","durationMinutes":25,
+      "titleZh":"SQLite 入门","titleEn":"SQLite Basics","summaryZh":"使用本地关系数据库保存结构化数据。","summaryEn":"Store structured data in a local relational database.",
+      "objectivesZh":["连接数据库并建表","执行参数化查询"],"objectivesEn":["Connect and create tables","Execute parameterized queries"],
+      "contentZh":["SQLite 是单文件数据库，Python 内置 sqlite3 支持。连接后通过游标执行 SQL，并在修改后 commit。","用户数据必须用 ? 占位符参数化，不能拼接进 SQL，否则可能造成 SQL 注入和格式错误。"],"contentEn":["SQLite is a single-file database supported by Python's sqlite3. Execute SQL through a connection and commit changes.","Always bind user data with ? placeholders instead of string concatenation to prevent injection and formatting bugs."],
+      "example":"import sqlite3\nwith sqlite3.connect(\"learning.db\") as db:\n    db.execute(\"CREATE TABLE IF NOT EXISTS notes (text TEXT)\")\n    db.execute(\"INSERT INTO notes VALUES (?)\", (\"Study loops\",))",
+      "quizzes":[
+        {"id":"py26_q1","type":"single","difficulty":1,"skillTag":"SQLite","questionZh":"为什么使用?占位符？","questionEn":"Why use ? placeholders?","optionsZh":["让SQL更长","安全绑定数据","创建文件夹","加快网络"],"optionsEn":["Make SQL longer","Bind data safely","Create folders","Speed up network"],"options":[],"answer":"","answerIndex":1,"explanationZh":"参数化查询避免注入和转义错误。","explanationEn":"Parameterized queries prevent injection and escaping bugs."},
+        {"id":"py26_q2","type":"single","difficulty":2,"skillTag":"SQLite","questionZh":"SQLite数据库通常保存在单个文件中。","questionEn":"A SQLite database is normally stored in one file.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":0,"explanationZh":"这是SQLite适合本地应用的特点。","explanationEn":"That makes SQLite convenient for local apps."}
+      ]
+    },
+    {
+      "id":"python_27","language":"Python","track":"foundation","stage":"综合复习","level":"基础 / Foundation","durationMinutes":30,
+      "titleZh":"基础综合复习","titleEn":"Foundation Review","summaryZh":"串联输入、集合、函数、异常和文件。","summaryEn":"Connect input, collections, functions, exceptions, and files.",
+      "objectivesZh":["选择合适的数据结构","分解并调试完整程序"],"objectivesEn":["Choose suitable data structures","Decompose and debug a complete program"],
+      "contentZh":["综合程序先明确输入、输出和数据结构，再拆成短函数。对边界输入进行验证，用异常处理真正可能失败的操作。","复习时不要只背语法：先预测代码，再运行验证，最后解释变量如何变化。错题会自动进入错题本并在后续练习中优先出现。"],"contentEn":["Plan inputs, outputs, and data structures before splitting a program into short functions. Validate boundaries and handle genuinely failing operations.","Do not merely memorize syntax: predict, run, then explain how state changed. Wrong items return first in later adaptive sessions."],
+      "example":"def average(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\nprint(average([80, 90, 100]))",
+      "quizzes":[
+        {"id":"py27_q1","type":"single","difficulty":2,"skillTag":"综合","questionZh":"保存唯一标签最合适的数据结构是？","questionEn":"Which structure best stores unique tags?","optionsZh":["list","tuple","set","str"],"optionsEn":["list","tuple","set","str"],"options":[],"answer":"","answerIndex":2,"explanationZh":"set自动保证元素唯一。","explanationEn":"A set enforces uniqueness."},
+        {"id":"py27_q2","type":"single","difficulty":3,"skillTag":"综合","questionZh":"空列表传入示例average会返回？","questionEn":"What does average return for an empty list?","optionsZh":["0","None","报错","空列表"],"optionsEn":["0","None","Error","Empty list"],"options":[],"answer":"","answerIndex":0,"explanationZh":"函数先处理空列表边界。","explanationEn":"The function handles the empty boundary first."}
+      ]
+    },
+    {
+      "id":"python_28","language":"Python","track":"foundation","stage":"基础项目","level":"项目 / Project","durationMinutes":35,"isProject":true,
+      "titleZh":"项目：猜数字游戏","titleEn":"Project: Guess the Number","summaryZh":"组合随机数、循环、条件和输入验证。","summaryEn":"Combine randomness, loops, decisions, and validation.",
+      "objectivesZh":["设计完整游戏循环","统计次数并处理无效输入"],"objectivesEn":["Design a complete game loop","Count attempts and validate input"],
+      "contentZh":["程序生成1到100的目标数字，反复接收猜测并提示过大或过小。","使用try/except处理非整数；猜中或主动退出时结束循环。"],"contentEn":["Generate a target from 1 to 100, repeatedly accept guesses, and report high or low.","Use try/except for non-integers and exit after a correct guess or explicit quit."],
+      "example":"# Core loop\nwhile True:\n    guess = int(input(\"Guess: \"))\n    if guess == target:\n        break",
+      "projectStepsZh":["生成目标数字","读取并验证猜测","比较并给出提示","显示次数和结果"],"projectStepsEn":["Generate the target","Read and validate a guess","Compare and give feedback","Show attempts and result"],"challengeZh":"增加难度选择和最高分记录。","challengeEn":"Add difficulty levels and a high-score record.",
+      "quizzes":[{"id":"py28_q1","type":"single","difficulty":2,"skillTag":"项目设计","questionZh":"未知次数重复猜测最适合哪种循环？","questionEn":"Which loop suits an unknown number of guesses?","optionsZh":["while","for range(1)","没有循环","列表推导式"],"optionsEn":["while","for range(1)","No loop","Comprehension"],"options":[],"answer":"","answerIndex":0,"explanationZh":"while适合直到条件满足才停止。","explanationEn":"while repeats until a condition is met."}]
+    },
+    {
+      "id":"python_29","language":"Python","track":"foundation","stage":"基础项目","level":"项目 / Project","durationMinutes":45,"isProject":true,
+      "titleZh":"项目：成绩管理系统","titleEn":"Project: Grade Manager","summaryZh":"管理学生、成绩和统计报告。","summaryEn":"Manage learners, scores, and reports.",
+      "objectivesZh":["用字典列表建模","实现增删查和统计"],"objectivesEn":["Model with dictionaries and lists","Implement CRUD and statistics"],
+      "contentZh":["每个学生用字典表示，全部学生放在列表中。函数分别负责添加、搜索、修改和统计。","任何分数写入前验证0到100；存盘使用JSON并处理文件不存在。"],"contentEn":["Represent each student as a dictionary in a list. Separate functions add, find, update, and summarize.","Validate scores from 0 to 100 and persist as JSON while handling a missing file."],
+      "example":"students = [{\"name\": \"Ana\", \"scores\": [80, 95]}]\nfor student in students:\n    avg = sum(student[\"scores\"]) / len(student[\"scores\"])\n    print(student[\"name\"], avg)",
+      "projectStepsZh":["设计学生数据结构","实现菜单循环","实现增删查改","保存JSON并输出统计"],"projectStepsEn":["Design the data model","Build a menu loop","Implement CRUD","Save JSON and report statistics"],"challengeZh":"增加科目分类和班级排名。","challengeEn":"Add subjects and class ranking.",
+      "quizzes":[{"id":"py29_q1","type":"single","difficulty":2,"skillTag":"项目设计","questionZh":"学生记录最适合使用什么？","questionEn":"What best represents one student record?","optionsZh":["字典","单个整数","集合","布尔值"],"optionsEn":["Dictionary","Integer","Set","Boolean"],"options":[],"answer":"","answerIndex":0,"explanationZh":"字典可用命名键组织不同字段。","explanationEn":"A dictionary names different fields."}]
+    },
+    {
+      "id":"python_30","language":"Python","track":"foundation","stage":"基础项目","level":"项目 / Project","durationMinutes":45,"isProject":true,
+      "titleZh":"项目：待办事项","titleEn":"Project: To-do List","summaryZh":"创建可保存的任务管理程序。","summaryEn":"Create a persistent task manager.",
+      "objectivesZh":["设计任务状态","保存、加载和筛选任务"],"objectivesEn":["Design task states","Save, load, and filter tasks"],
+      "contentZh":["任务包含编号、标题、完成状态和创建日期。菜单支持新增、完成、删除和查看。","每次修改后保存JSON；启动时恢复数据。不要用列表位置作为长期ID。"],"contentEn":["A task has an ID, title, completion state, and creation date. The menu adds, completes, deletes, and lists tasks.","Save JSON after changes and load on startup. Do not use list position as a permanent ID."],
+      "example":"tasks = [{\"id\": 1, \"title\": \"Study loops\", \"done\": False}]\nfor task in tasks:\n    mark = \"✓\" if task[\"done\"] else \"·\"\n    print(mark, task[\"title\"])",
+      "projectStepsZh":["设计任务模型","编写菜单与函数","实现JSON持久化","增加状态筛选"],"projectStepsEn":["Design the task model","Build menu functions","Persist JSON","Add state filtering"],"challengeZh":"增加截止日期和逾期提醒。","challengeEn":"Add due dates and overdue warnings.",
+      "quizzes":[{"id":"py30_q1","type":"single","difficulty":2,"skillTag":"项目设计","questionZh":"为什么不应把列表位置当长期ID？","questionEn":"Why not use list position as a permanent ID?","optionsZh":["删除排序后位置会变化","位置不能打印","列表没有索引","JSON不支持数字"],"optionsEn":["Positions change after delete/sort","Positions cannot print","Lists have no indices","JSON rejects numbers"],"options":[],"answer":"","answerIndex":0,"explanationZh":"稳定ID不应随列表操作变化。","explanationEn":"Stable IDs should not change with list operations."}]
+    },
+    {
+      "id":"python_31","language":"Python","track":"foundation","stage":"基础项目","level":"项目 / Project","durationMinutes":40,"isProject":true,
+      "titleZh":"项目：单词测验","titleEn":"Project: Vocabulary Quiz","summaryZh":"随机出题、判分并复习错题。","summaryEn":"Randomize questions, score answers, and review mistakes.",
+      "objectivesZh":["设计题库格式","记录结果和错题"],"objectivesEn":["Design a question bank","Track scores and mistakes"],
+      "contentZh":["题库使用字典列表，每题包含提示、答案和难度。随机打乱后逐题判断。","比较前统一strip和lower，错题单独保存并在下一轮优先出现。"],"contentEn":["Use a list of dictionaries with prompt, answer, and difficulty, then shuffle before asking.","Normalize with strip and lower. Save mistakes and prioritize them next round."],
+      "example":"questions = [{\"prompt\": \"apple\", \"answer\": \"苹果\"}]\nwrong = []\nfor question in questions:\n    if input(question[\"prompt\"] + \": \").strip() != question[\"answer\"]:\n        wrong.append(question)",
+      "projectStepsZh":["建立题库","随机并显示题目","计算分数","保存并重复错题"],"projectStepsEn":["Build the bank","Shuffle and display","Calculate score","Save and repeat mistakes"],"challengeZh":"根据正确率自动调整题目难度。","challengeEn":"Adapt difficulty based on accuracy.",
+      "quizzes":[{"id":"py31_q1","type":"single","difficulty":2,"skillTag":"自适应","questionZh":"错题下一轮优先出现属于什么策略？","questionEn":"What strategy prioritizes mistakes next round?","optionsZh":["自适应复习","随机删除","文件压缩","类型转换"],"optionsEn":["Adaptive review","Random deletion","Compression","Type conversion"],"options":[],"answer":"","answerIndex":0,"explanationZh":"学习表现决定后续顺序。","explanationEn":"Performance changes the later order."}]
+    },
+    {
+      "id":"python_32","language":"Python","track":"foundation","stage":"基础项目","level":"项目 / Project","durationMinutes":45,"isProject":true,
+      "titleZh":"项目：文件整理工具","titleEn":"Project: File Organizer","summaryZh":"按扩展名自动整理文件并保留操作日志。","summaryEn":"Organize files by extension and keep an action log.",
+      "objectivesZh":["安全移动文件","设计预览、冲突和撤销策略"],"objectivesEn":["Move files safely","Design preview, conflict, and undo strategies"],
+      "contentZh":["用pathlib扫描目标目录，按suffix决定分类文件夹。真正移动前先输出预览。","处理重名冲突，跳过目录和程序自身；把每次移动写入JSON日志，支持撤销。"],"contentEn":["Scan a target with pathlib and classify by suffix. Print a preview before moving anything.","Handle name conflicts, skip folders and the script, and record moves in JSON for undo."],
+      "example":"from pathlib import Path\nfor path in Path(\"Downloads\").iterdir():\n    if path.is_file():\n        print(path.name, \"->\", path.suffix)",
+      "projectStepsZh":["扫描并分类","显示预览","安全移动并处理重名","记录日志和撤销"],"projectStepsEn":["Scan and classify","Show a preview","Move safely with conflicts","Log and undo"],"challengeZh":"增加规则配置文件和模拟运行模式。","challengeEn":"Add a rule file and dry-run mode.",
+      "quizzes":[{"id":"py32_q1","type":"single","difficulty":3,"skillTag":"文件安全","questionZh":"移动前最重要的安全功能是？","questionEn":"What is the key safety feature before moving files?","optionsZh":["预览/模拟运行","删除原目录","隐藏错误","关闭日志"],"optionsEn":["Preview/dry run","Delete source folder","Hide errors","Disable logs"],"options":[],"answer":"","answerIndex":0,"explanationZh":"预览让用户确认实际目标。","explanationEn":"A preview lets users confirm targets."}]
+    },
+    {
+      "id":"python_33","language":"Python","track":"foundation","stage":"基础结业","level":"综合 / Assessment","durationMinutes":30,
+      "titleZh":"基础结业挑战","titleEn":"Foundation Final Challenge","summaryZh":"用一个完整任务检验基础知识体系。","summaryEn":"Validate foundation skills with one complete task.",
+      "objectivesZh":["规划、实现和测试完整程序","解释自己的设计选择"],"objectivesEn":["Plan, implement, and test a complete program","Explain design choices"],
+      "contentZh":["结业任务：制作学习记录器，支持课程新增、完成、搜索、统计和JSON存储。先写需求清单和函数接口，再逐项实现。","测试空数据、重复课程、无效输入和文件损坏。完成后写一段反思：哪里最难、如何验证、下一步怎样改进。"],"contentEn":["Build a learning tracker with add, complete, search, statistics, and JSON persistence. Write requirements and function interfaces first.","Test empty data, duplicates, invalid input, and corrupt files. Finish with a reflection on difficulty, verification, and improvements."],
+      "example":"# Suggested functions\ndef add_course(records, title): ...\ndef complete_course(records, title): ...\ndef save_records(records, path): ...",
+      "quizzes":[
+        {"id":"py33_q1","type":"single","difficulty":3,"skillTag":"综合设计","questionZh":"实现大型任务前首先应做什么？","questionEn":"What should happen before implementing a larger task?","optionsZh":["明确需求并分解函数","直接写全部代码","忽略错误情况","先优化速度"],"optionsEn":["Define requirements and functions","Write everything immediately","Ignore errors","Optimize first"],"options":[],"answer":"","answerIndex":0,"explanationZh":"先规划能降低返工。","explanationEn":"Planning reduces rework."},
+        {"id":"py33_q2","type":"single","difficulty":3,"skillTag":"综合测试","questionZh":"结业测试只需要验证正常输入。","questionEn":"A final test only needs normal input.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":1,"explanationZh":"还应验证边界和失败情况。","explanationEn":"Boundary and failure cases also matter."},
+        {"id":"py33_q3","type":"output","difficulty":2,"skillTag":"预测输出","questionZh":"预测下面代码的输出。","questionEn":"Predict the output.","code":"values = [2, 4, 6]\nprint(sum(values) // len(values))","optionsZh":["2","4","6","12"],"optionsEn":["2","4","6","12"],"options":[],"answer":"","answerIndex":1,"hintZh":"先求和，再做整除。","hintEn":"Add first, then use floor division.","explanationZh":"总和12，12 // 3等于4。","explanationEn":"The sum is 12 and 12 // 3 is 4."},
+        {"id":"py33_q4","type":"error","difficulty":2,"skillTag":"查找错误","questionZh":"这段代码为什么不能运行？","questionEn":"Why does this code fail?","code":"score = 80\nif score >= 60\n    print(\"Pass\")","optionsZh":["if行缺少冒号","print需要删除","score必须是字符串","缩进必须为零"],"optionsEn":["The if line needs a colon","print must be removed","score must be a string","Indentation must be zero"],"options":[],"answer":"","answerIndex":0,"hintZh":"检查条件行的结尾。","hintEn":"Inspect the end of the condition line.","explanationZh":"if条件后必须有冒号。","explanationEn":"An if condition must end with a colon."},
+        {"id":"py33_q5","type":"fix","difficulty":3,"skillTag":"修改错误","questionZh":"哪项修改可以避免空列表除零错误？","questionEn":"Which change prevents division by zero for an empty list?","code":"def average(values):\n    return sum(values) / len(values)","optionsZh":["计算前增加 if not values: return 0","删除return","把列表改成字符串","使用print代替除法"],"optionsEn":["Add if not values: return 0 first","Remove return","Convert the list to text","Replace division with print"],"options":[],"answer":"","answerIndex":0,"hintZh":"先处理边界输入。","hintEn":"Handle the boundary input first.","explanationZh":"空列表长度为0，应在除法前单独处理。","explanationEn":"An empty list has length zero and needs an early return."},
+        {"id":"py33_q6","type":"order","difficulty":3,"skillTag":"代码排序","questionZh":"哪一种执行顺序最合理？","questionEn":"Which implementation order is most sensible?","optionsZh":["明确需求 → 设计函数 → 编写代码 → 测试","测试 → 删除代码 → 明确需求 → 编写","优化 → 发布 → 设计 → 测试","编写全部代码 → 忽略测试 → 发布"],"optionsEn":["Requirements → functions → code → tests","Tests → delete code → requirements → code","Optimize → release → design → tests","Write everything → skip tests → release"],"options":[],"answer":"","answerIndex":0,"hintZh":"先理解问题，再实现和验证。","hintEn":"Understand first, then implement and verify.","explanationZh":"需求和设计应先于实现，测试负责验证实现。","explanationEn":"Requirements and design precede implementation, which tests then verify."}
+      ]
+    }
+  ]
+}

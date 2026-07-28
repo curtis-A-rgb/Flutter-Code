@@ -1,0 +1,128 @@
+{
+  "courses": [
+    {
+      "id":"python_adv_01","language":"Python","track":"advanced","stage":"进阶语法","level":"进阶 / Advanced","durationMinutes":25,
+      "titleZh":"高级集合操作","titleEn":"Advanced Collections","summaryZh":"熟练使用排序、分组、计数和安全复制。","summaryEn":"Master sorting, grouping, counting, and safe copying.",
+      "objectivesZh":["使用key函数排序","使用Counter和defaultdict"],"objectivesEn":["Sort with key functions","Use Counter and defaultdict"],
+      "contentZh":["sorted 的 key 参数决定比较依据，可组合 tuple 实现多级排序。Counter 统计频次，defaultdict 为缺失键自动创建默认容器。","复杂嵌套数据要区分浅复制与deepcopy；不要在遍历列表时同时删除元素，应先筛选生成新列表。"],"contentEn":["The key argument controls sorting, and tuples enable multi-key order. Counter counts frequency and defaultdict creates default containers.","Distinguish shallow from deep copies. Avoid deleting from a list while iterating; build a filtered result instead."],
+      "example":"from collections import Counter, defaultdict\nwords = [\"python\", \"java\", \"python\"]\nprint(Counter(words).most_common(1))\ngroups = defaultdict(list)\nfor word in words:\n    groups[word[0]].append(word)",
+      "quizzes":[
+        {"id":"pyadv01_q1","type":"single","difficulty":2,"skillTag":"collections","questionZh":"统计元素频次最合适的是？","questionEn":"What best counts item frequency?","optionsZh":["Counter","Path","datetime","property"],"optionsEn":["Counter","Path","datetime","property"],"options":[],"answer":"","answerIndex":0,"explanationZh":"Counter专门统计可哈希元素。","explanationEn":"Counter counts hashable items."},
+        {"id":"pyadv01_q2","type":"single","difficulty":3,"skillTag":"复制","questionZh":"deepcopy会递归复制嵌套对象。","questionEn":"deepcopy recursively copies nested objects.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":0,"explanationZh":"它避免内层可变对象继续共享。","explanationEn":"It avoids sharing nested mutable objects."}
+      ]
+    },
+    {
+      "id":"python_adv_02","language":"Python","track":"advanced","stage":"进阶语法","level":"进阶 / Advanced","durationMinutes":25,
+      "titleZh":"推导式精通","titleEn":"Mastering Comprehensions","summaryZh":"用清晰的推导式变换和筛选数据。","summaryEn":"Transform and filter data with readable comprehensions.",
+      "objectivesZh":["编写列表、字典和集合推导式","判断何时改用普通循环"],"objectivesEn":["Write list, dict, and set comprehensions","Know when a loop is clearer"],
+      "contentZh":["推导式结构为“结果表达式 + for + 可选if”。字典推导式需要 key: value，集合推导式自动去重。","推导式适合单一变换或筛选；嵌套过深、包含副作用或复杂异常处理时应使用普通循环。"],"contentEn":["A comprehension contains a result expression, for clause, and optional filter. Dict comprehensions use key: value; set comprehensions deduplicate.","Use comprehensions for focused transforms or filters. Prefer loops for deep nesting, side effects, or complex error handling."],
+      "example":"scores = {\"Ana\": 92, \"Bo\": 55, \"Cy\": 81}\npassed = {name: score for name, score in scores.items() if score >= 60}\ngrades = [score // 10 for score in passed.values()]",
+      "quizzes":[
+        {"id":"pyadv02_q1","type":"single","difficulty":2,"skillTag":"推导式","questionZh":"哪种推导式会自动去重？","questionEn":"Which comprehension removes duplicates?","optionsZh":["列表","字典","集合","生成器"],"optionsEn":["List","Dictionary","Set","Generator"],"options":[],"answer":"","answerIndex":2,"explanationZh":"集合只保存唯一元素。","explanationEn":"A set stores unique elements."},
+        {"id":"pyadv02_q2","type":"single","difficulty":3,"skillTag":"可读性","questionZh":"有复杂副作用时应优先使用普通循环。","questionEn":"A normal loop is preferable for complex side effects.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":0,"explanationZh":"清晰度比压缩行数更重要。","explanationEn":"Clarity matters more than fewer lines."}
+      ]
+    },
+    {
+      "id":"python_adv_03","language":"Python","track":"advanced","stage":"函数式工具","level":"进阶 / Advanced","durationMinutes":25,
+      "titleZh":"Lambda 与函数式工具","titleEn":"Lambda and Functional Tools","summaryZh":"把函数作为值传递给排序、映射和筛选。","summaryEn":"Pass functions into sorting, mapping, and filtering.",
+      "objectivesZh":["编写短lambda","理解map、filter与可读性取舍"],"objectivesEn":["Write short lambdas","Balance map/filter with readability"],
+      "contentZh":["函数是一等对象，可保存、传递和返回。lambda 只能包含一个表达式，适合作为短小 key 函数。","map 和 filter 返回惰性迭代器；许多情况下推导式更易读。复杂逻辑应使用有名称的 def 函数。"],"contentEn":["Functions are first-class objects. A lambda contains one expression and works well as a short key function.","map and filter return lazy iterators; comprehensions are often clearer. Use named def functions for complex logic."],
+      "example":"students = [{\"name\":\"Ana\",\"score\":88},{\"name\":\"Bo\",\"score\":95}]\nranked = sorted(students, key=lambda item: item[\"score\"], reverse=True)\nprint(ranked[0][\"name\"])",
+      "quizzes":[
+        {"id":"pyadv03_q1","type":"single","difficulty":2,"skillTag":"lambda","questionZh":"lambda函数可以包含几条表达式？","questionEn":"How many expressions can a lambda contain?","optionsZh":["一条","任意多条","零条","只能两条"],"optionsEn":["One","Any number","Zero","Exactly two"],"options":[],"answer":"","answerIndex":0,"explanationZh":"lambda主体只有一个表达式。","explanationEn":"A lambda body is one expression."},
+        {"id":"pyadv03_q2","type":"single","difficulty":3,"skillTag":"输出预测","questionZh":"示例输出谁？","questionEn":"Who does the example print?","optionsZh":["Ana","Bo","88","95"],"optionsEn":["Ana","Bo","88","95"],"options":[],"answer":"","answerIndex":1,"explanationZh":"按分数降序后Bo排第一。","explanationEn":"Bo ranks first by descending score."}
+      ]
+    },
+    {
+      "id":"python_adv_04","language":"Python","track":"advanced","stage":"惰性计算","level":"进阶 / Advanced","durationMinutes":30,
+      "titleZh":"迭代器协议","titleEn":"The Iterator Protocol","summaryZh":"理解 iterable、iterator、iter 和 next。","summaryEn":"Understand iterable, iterator, iter, and next.",
+      "objectivesZh":["区分可迭代对象与迭代器","理解StopIteration"],"objectivesEn":["Distinguish iterables and iterators","Understand StopIteration"],
+      "contentZh":["可迭代对象能通过 iter() 产生迭代器；迭代器用 next() 逐个返回值并保存当前位置。","数据耗尽时抛出 StopIteration，for 循环会自动处理。迭代器通常只能消费一次。"],"contentEn":["An iterable produces an iterator through iter(). An iterator returns values with next() and stores its position.","Exhaustion raises StopIteration, handled automatically by for. Iterators are generally consumed once."],
+      "example":"values = iter([10, 20])\nprint(next(values))\nprint(next(values))",
+      "quizzes":[
+        {"id":"pyadv04_q1","type":"single","difficulty":2,"skillTag":"迭代器","questionZh":"迭代器耗尽后产生什么？","questionEn":"What signals iterator exhaustion?","optionsZh":["StopIteration","ValueError","None","break"],"optionsEn":["StopIteration","ValueError","None","break"],"options":[],"answer":"","answerIndex":0,"explanationZh":"StopIteration表示没有更多值。","explanationEn":"StopIteration means no values remain."},
+        {"id":"pyadv04_q2","type":"single","difficulty":3,"skillTag":"迭代器","questionZh":"所有迭代器都能无限重复使用。","questionEn":"Every iterator can be reused indefinitely.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":1,"explanationZh":"多数迭代器消费后就耗尽。","explanationEn":"Most iterators stay exhausted after consumption."}
+      ]
+    },
+    {
+      "id":"python_adv_05","language":"Python","track":"advanced","stage":"惰性计算","level":"进阶 / Advanced","durationMinutes":30,
+      "titleZh":"生成器与 yield","titleEn":"Generators and yield","summaryZh":"按需产生数据并降低内存占用。","summaryEn":"Produce values on demand and reduce memory use.",
+      "objectivesZh":["编写生成器函数","理解惰性求值与send限制"],"objectivesEn":["Write generator functions","Understand lazy evaluation"],
+      "contentZh":["函数中出现 yield 就会返回生成器。每次 next 执行到 yield 暂停，下次从原位置继续。","生成器适合大文件、流水线和无限序列，但结果不能随意按索引访问；调试时要注意代码直到迭代才执行。"],"contentEn":["A function containing yield returns a generator. Each next runs to yield, pauses, then resumes later.","Generators suit large files, pipelines, and infinite sequences, but do not support arbitrary indexing. Work happens only during iteration."],
+      "example":"def countdown(start):\n    while start > 0:\n        yield start\n        start -= 1\nprint(list(countdown(3)))",
+      "quizzes":[
+        {"id":"pyadv05_q1","type":"single","difficulty":2,"skillTag":"生成器","questionZh":"哪个关键字产生生成器值？","questionEn":"Which keyword produces generator values?","optionsZh":["yield","return all","emit","next"],"optionsEn":["yield","return all","emit","next"],"options":[],"answer":"","answerIndex":0,"explanationZh":"yield返回一个值并暂停状态。","explanationEn":"yield returns a value and pauses state."},
+        {"id":"pyadv05_q2","type":"single","difficulty":3,"skillTag":"输出预测","questionZh":"示例结果是？","questionEn":"What is the example result?","optionsZh":["[3,2,1]","[1,2,3]","3","无限循环"],"optionsEn":["[3,2,1]","[1,2,3]","3","Infinite loop"],"options":[],"answer":"","answerIndex":0,"explanationZh":"从3递减到1。","explanationEn":"It counts down from 3 to 1."}
+      ]
+    },
+    {
+      "id":"python_adv_06","language":"Python","track":"advanced","stage":"函数式工具","level":"进阶 / Advanced","durationMinutes":30,
+      "titleZh":"闭包与状态","titleEn":"Closures and State","summaryZh":"让内部函数记住外部作用域的值。","summaryEn":"Let inner functions remember enclosing values.",
+      "objectivesZh":["识别闭包","使用nonlocal更新状态"],"objectivesEn":["Recognize closures","Update state with nonlocal"],
+      "contentZh":["内部函数引用外层局部变量，并在外层函数结束后仍能使用它，就形成闭包。","修改外层不可变变量需声明 nonlocal。闭包适合小型配置或状态；复杂状态通常用类更清晰。"],"contentEn":["A closure exists when an inner function references an enclosing local even after the outer call finishes.","Declare nonlocal to update an enclosing immutable value. Use a class when state becomes complex."],
+      "example":"def make_counter():\n    count = 0\n    def next_count():\n        nonlocal count\n        count += 1\n        return count\n    return next_count",
+      "quizzes":[
+        {"id":"pyadv06_q1","type":"single","difficulty":2,"skillTag":"闭包","questionZh":"修改外层局部变量使用哪个关键字？","questionEn":"Which keyword updates an enclosing local?","optionsZh":["nonlocal","global","outer","static"],"optionsEn":["nonlocal","global","outer","static"],"options":[],"answer":"","answerIndex":0,"explanationZh":"nonlocal指向最近的外层函数作用域。","explanationEn":"nonlocal targets the nearest enclosing function scope."},
+        {"id":"pyadv06_q2","type":"single","difficulty":3,"skillTag":"闭包","questionZh":"make_counter返回的是什么？","questionEn":"What does make_counter return?","optionsZh":["内部函数","整数0","类","列表"],"optionsEn":["Inner function","Integer 0","Class","List"],"options":[],"answer":"","answerIndex":0,"explanationZh":"它返回保留count状态的next_count。","explanationEn":"It returns next_count with remembered state."}
+      ]
+    },
+    {
+      "id":"python_adv_07","language":"Python","track":"advanced","stage":"函数式工具","level":"进阶 / Advanced","durationMinutes":35,
+      "titleZh":"装饰器","titleEn":"Decorators","summaryZh":"在不修改函数主体的情况下添加行为。","summaryEn":"Add behavior without changing a function body.",
+      "objectivesZh":["编写函数装饰器","使用wraps保留元数据"],"objectivesEn":["Write a function decorator","Preserve metadata with wraps"],
+      "contentZh":["装饰器接收函数并返回包装函数，@decorator 是重新赋值语法糖。常见用途是日志、计时、权限和缓存。","包装函数通常接受 *args, **kwargs，并使用 functools.wraps 保留原函数名称和文档。"],"contentEn":["A decorator receives a function and returns a wrapper. @decorator is reassignment syntax sugar. Uses include logging, timing, authorization, and caching.","Wrappers usually accept *args and **kwargs. functools.wraps preserves the original name and documentation."],
+      "example":"from functools import wraps\ndef trace(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        print(\"Calling\", func.__name__)\n        return func(*args, **kwargs)\n    return wrapper",
+      "quizzes":[
+        {"id":"pyadv07_q1","type":"single","difficulty":2,"skillTag":"装饰器","questionZh":"wraps的主要作用是？","questionEn":"What is the main purpose of wraps?","optionsZh":["保留函数元数据","加速网络","创建线程","捕获所有异常"],"optionsEn":["Preserve function metadata","Speed network","Create threads","Catch all errors"],"options":[],"answer":"","answerIndex":0,"explanationZh":"wraps复制名称和文档等信息。","explanationEn":"wraps copies metadata such as name and docs."},
+        {"id":"pyadv07_q2","type":"single","difficulty":3,"skillTag":"装饰器","questionZh":"装饰器必须修改原函数源代码。","questionEn":"A decorator must modify the original source.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":1,"explanationZh":"装饰器通过包装增加行为。","explanationEn":"Decorators add behavior by wrapping."}
+      ]
+    },
+    {
+      "id":"python_adv_08","language":"Python","track":"advanced","stage":"面向对象进阶","level":"进阶 / Advanced","durationMinutes":40,
+      "titleZh":"继承、多态与组合","titleEn":"Inheritance, Polymorphism, and Composition","summaryZh":"通过稳定接口构建可替换组件。","summaryEn":"Build replaceable components through stable interfaces.",
+      "objectivesZh":["重写方法并调用super","优先使用组合降低耦合"],"objectivesEn":["Override methods and call super","Prefer composition to reduce coupling"],
+      "contentZh":["继承表达“是一种”关系，子类可重写方法，super()复用父类初始化。多态让调用者只依赖共同接口。","组合表达“拥有一个”关系，通常比深层继承更灵活。只有真正稳定的类型关系才适合继承。"],"contentEn":["Inheritance models an is-a relationship. Subclasses override behavior and super() reuses initialization. Polymorphism relies on a shared interface.","Composition models has-a and is often more flexible than deep inheritance. Inherit only for stable type relationships."],
+      "example":"class Exporter:\n    def export(self, data):\n        raise NotImplementedError\nclass JsonExporter(Exporter):\n    def export(self, data):\n        return {\"data\": data}",
+      "quizzes":[
+        {"id":"pyadv08_q1","type":"single","difficulty":2,"skillTag":"OOP","questionZh":"“汽车拥有发动机”更适合？","questionEn":"A car has an engine. Which design fits?","optionsZh":["组合","深层继承","全局变量","闭包"],"optionsEn":["Composition","Deep inheritance","Global variable","Closure"],"options":[],"answer":"","answerIndex":0,"explanationZh":"拥有关系通常使用组合。","explanationEn":"Has-a relationships favor composition."},
+        {"id":"pyadv08_q2","type":"single","difficulty":3,"skillTag":"OOP","questionZh":"super()可调用父类实现。","questionEn":"super() can call a parent implementation.","optionsZh":["正确","错误"],"optionsEn":["True","False"],"options":[],"answer":"","answerIndex":0,"explanationZh":"它常用于复用父类初始化或方法。","explanationEn":"It commonly reuses parent initialization or methods."}
+      ]
+    },
+    {
+      "id":"python_adv_09","language":"Python","track":"advanced","stage":"进阶项目","level":"项目 / Project","durationMinutes":60,"isProject":true,
+      "titleZh":"项目：异步网络爬虫","titleEn":"Project: Async Web Crawler","summaryZh":"尊重网站规则地并发采集和保存公开信息。","summaryEn":"Collect public information concurrently and responsibly.",
+      "objectivesZh":["解析HTML并规范链接","限制并发、重试并保存结果"],"objectivesEn":["Parse HTML and normalize links","Limit concurrency, retry, and persist results"],
+      "contentZh":["爬取前检查robots.txt和服务条款，只访问允许的公开页面。设置User-Agent、超时、速率限制和最大页面数。","用队列维护待访问URL，用集合去重；网络层、解析层和存储层分离。不要抓取账号、隐私或绕过访问控制。"],"contentEn":["Check robots.txt and terms before crawling public pages. Set User-Agent, timeouts, rate limits, and a maximum page count.","Use a queue for URLs and a set for deduplication. Separate networking, parsing, and storage. Never bypass access controls or collect private data."],
+      "example":"# Architecture sketch\n# fetch(url) -> html\n# parse(html) -> items, links\n# save(items) -> database",
+      "projectStepsZh":["定义合法采集范围","实现限速请求和重试","解析内容并去重链接","保存SQLite并生成报告"],"projectStepsEn":["Define an allowed scope","Request with rate limits and retries","Parse and deduplicate","Save to SQLite and report"],"challengeZh":"增加断点续爬和失败队列。","challengeEn":"Add resumable state and a failure queue.",
+      "quizzes":[{"id":"pyadv09_q1","type":"single","difficulty":3,"skillTag":"爬虫伦理","questionZh":"开始爬取前首先检查什么？","questionEn":"What should be checked before crawling?","optionsZh":["robots.txt和条款","屏幕颜色","CPU品牌","文件扩展名"],"optionsEn":["robots.txt and terms","Screen color","CPU brand","File extension"],"options":[],"answer":"","answerIndex":0,"explanationZh":"必须确认访问和使用被允许。","explanationEn":"Confirm that access and use are allowed."}]
+    },
+    {
+      "id":"python_adv_10","language":"Python","track":"advanced","stage":"进阶项目","level":"项目 / Project","durationMinutes":60,"isProject":true,
+      "titleZh":"项目：SQLite学习管理系统","titleEn":"Project: SQLite Learning Manager","summaryZh":"设计关系模型、查询和事务。","summaryEn":"Design relational models, queries, and transactions.",
+      "objectivesZh":["建立课程与记录表","实现安全查询和统计"],"objectivesEn":["Create course and record tables","Implement safe queries and statistics"],
+      "contentZh":["把课程、学习记录和笔记拆成关联表，使用主键与外键。先画数据关系，再创建迁移脚本。","所有用户值参数化；一组修改放在事务中，失败时回滚。为常用查询增加合理索引。"],"contentEn":["Separate courses, learning records, and notes into related tables with keys. Model relationships before writing migrations.","Bind all user values and group related changes in transactions. Add indexes for frequent queries."],
+      "example":"SELECT c.title, COUNT(r.id)\nFROM courses c LEFT JOIN records r ON r.course_id = c.id\nGROUP BY c.id;",
+      "projectStepsZh":["设计ER关系","创建表和迁移","实现增删查改","添加进度统计与备份"],"projectStepsEn":["Design relationships","Create schema and migrations","Implement CRUD","Add progress reports and backups"],"challengeZh":"增加全文搜索和数据导入导出。","challengeEn":"Add full-text search and import/export.",
+      "quizzes":[{"id":"pyadv10_q1","type":"single","difficulty":3,"skillTag":"数据库","questionZh":"一组相关修改应放在哪里？","questionEn":"Where should related changes be grouped?","optionsZh":["事务","注释","随机循环","文件名"],"optionsEn":["Transaction","Comment","Random loop","Filename"],"options":[],"answer":"","answerIndex":0,"explanationZh":"事务保证整体成功或回滚。","explanationEn":"A transaction commits all or rolls back."}]
+    },
+    {
+      "id":"python_adv_11","language":"Python","track":"advanced","stage":"进阶项目","level":"项目 / Project","durationMinutes":60,"isProject":true,
+      "titleZh":"项目：数据分析报告","titleEn":"Project: Data Analysis Report","summaryZh":"清洗CSV、计算指标并生成可解释图表。","summaryEn":"Clean CSV data, calculate metrics, and create explainable charts.",
+      "objectivesZh":["验证和清洗数据","用pandas汇总并可视化"],"objectivesEn":["Validate and clean data","Summarize and visualize with pandas"],
+      "contentZh":["先定义问题和字段含义，再检查缺失值、重复值、类型和异常范围。任何清洗规则都要记录。","用pandas进行分组聚合，用matplotlib生成图表；结论必须说明数据范围、限制与不确定性。"],"contentEn":["Define the question and field meanings, then inspect missing values, duplicates, types, and invalid ranges. Document every cleaning rule.","Aggregate with pandas and chart with matplotlib. State scope, limitations, and uncertainty with conclusions."],
+      "example":"import pandas as pd\ndata = pd.read_csv(\"learning.csv\")\nsummary = data.groupby(\"course\")[\"minutes\"].agg([\"count\", \"mean\"])\nprint(summary)",
+      "projectStepsZh":["定义分析问题","验证并清洗CSV","计算指标与图表","撰写结论和限制"],"projectStepsEn":["Define the question","Validate and clean CSV","Calculate metrics and charts","Write findings and limitations"],"challengeZh":"生成可重复运行的HTML报告。","challengeEn":"Generate a reproducible HTML report.",
+      "quizzes":[{"id":"pyadv11_q1","type":"single","difficulty":3,"skillTag":"数据质量","questionZh":"分析数据前首先应该？","questionEn":"What should happen before analysis?","optionsZh":["理解字段并检查质量","直接画图","删除全部缺失行","只看平均数"],"optionsEn":["Understand fields and quality","Chart immediately","Delete every missing row","Only calculate mean"],"options":[],"answer":"","answerIndex":0,"explanationZh":"数据含义和质量决定结论是否可信。","explanationEn":"Meaning and quality determine whether findings are trustworthy."}]
+    },
+    {
+      "id":"python_adv_12","language":"Python","track":"advanced","stage":"进阶项目","level":"项目 / Project","durationMinutes":75,"isProject":true,
+      "titleZh":"项目：机器学习入门","titleEn":"Project: Introductory Machine Learning","summaryZh":"建立可复现的分类模型并正确评估。","summaryEn":"Build and evaluate a reproducible classification model.",
+      "objectivesZh":["划分训练与测试数据","建立基线并解释评估指标"],"objectivesEn":["Split training and test data","Build a baseline and explain metrics"],
+      "contentZh":["先定义预测目标和允许使用的特征，避免把答案或未来信息泄漏进训练数据。划分训练集和测试集后，所有预处理只在训练数据上拟合。","先建立简单基线，再比较模型。分类任务不能只看准确率，还应结合类别分布、精确率、召回率和混淆矩阵；模型不等于因果结论。"],"contentEn":["Define the target and allowed features, avoiding target or future-data leakage. Split train and test data and fit preprocessing only on training data.","Start with a simple baseline. Evaluate class balance, precision, recall, and confusion matrix—not accuracy alone. Prediction does not prove causation."],
+      "example":"from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=.2, random_state=42)\nmodel = LogisticRegression().fit(X_train, y_train)",
+      "projectStepsZh":["定义目标与成功指标","清洗并划分数据","建立基线与模型","评估误差、公平性和限制"],"projectStepsEn":["Define target and metric","Clean and split data","Build baseline and model","Evaluate errors, fairness, and limits"],"challengeZh":"建立模型卡，记录数据、版本、指标和不适用场景。","challengeEn":"Create a model card documenting data, versions, metrics, and unsuitable uses.",
+      "quizzes":[{"id":"pyadv12_q1","type":"single","difficulty":3,"skillTag":"机器学习","questionZh":"预处理器应在哪些数据上拟合？","questionEn":"Which data should fit preprocessing?","optionsZh":["仅训练集","完整数据集","仅测试集","随机一行"],"optionsEn":["Training set only","Entire dataset","Test set only","One random row"],"options":[],"answer":"","answerIndex":0,"explanationZh":"只用训练集可避免测试信息泄漏。","explanationEn":"Training-only fitting prevents test leakage."}]
+    }
+  ]
+}

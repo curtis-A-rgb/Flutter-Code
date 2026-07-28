@@ -1,0 +1,700 @@
+{
+  "courses": [
+    {
+      "id": "python_01",
+      "language": "Python",
+      "level": "零基础 / Beginner",
+      "durationMinutes": 20,
+      "titleZh": "第一个程序：输出、注释与输入",
+      "titleEn": "Your First Program: Output, Comments, and Input",
+      "summaryZh": "认识 Python 程序，使用 print() 输出并用 input() 接收信息。",
+      "summaryEn": "Meet Python, display values with print(), and receive information with input().",
+      "objectivesZh": ["能使用 print() 输出文字和多个值", "理解字符串需要引号、代码按顺序执行", "能使用 input() 接收用户输入并保存到变量"],
+      "objectivesEn": ["Use print() to display text and multiple values", "Understand quotes and top-to-bottom execution", "Use input() to receive and store user input"],
+      "contentZh": [
+        "Python 程序由一条条语句组成，默认从上到下依次执行。print() 是内置输出函数，括号中可以放文字、数字或变量。文字属于字符串，必须放在英文单引号或双引号中。",
+        "一行中井号 # 后面的内容是注释，不会被 Python 执行。注释用于解释代码目的，而不是重复代码本身。清晰的注释可以帮助以后维护程序。",
+        "input() 会暂停程序并等待用户输入。用户按下回车后，input() 返回一段字符串；通常要用变量保存它，例如 name = input(\"你的名字：\")。",
+        "print() 可以接收多个参数并自动用空格分隔，例如 print(\"你好\", name)。如果需要把输入当成数字计算，必须在后续课程中使用 int() 或 float() 转换。"
+      ],
+      "contentEn": [
+        "A Python program is a sequence of statements that normally runs from top to bottom. print() is a built-in output function. Its parentheses can contain text, numbers, or variables. Text is a string and must be enclosed in single or double quotes.",
+        "Everything after # on a line is a comment and is not executed. Comments explain why code exists instead of merely repeating what it does. Clear comments make programs easier to maintain.",
+        "input() pauses the program and waits for the user. After Enter is pressed, input() returns a string. Store it in a variable, such as name = input(\"Your name: \").",
+        "print() accepts several arguments and separates them with spaces, as in print(\"Hello\", name). Input must later be converted with int() or float() before numeric calculations."
+      ],
+      "example": "# Ask for a name, then greet the learner\nname = input(\"Your name: \")\nprint(\"Hello,\", name)\nprint(\"Welcome to Python!\")",
+      "quizzes": [
+        {
+          "id": "py01_q1", "type": "single",
+          "questionZh": "哪一行能够正确输出 Hello？", "questionEn": "Which line correctly displays Hello?",
+          "options": [], "optionsZh": ["print(\"Hello\")", "print Hello", "output(\"Hello\")", "\"Hello\".print()"], "optionsEn": ["print(\"Hello\")", "print Hello", "output(\"Hello\")", "\"Hello\".print()"],
+          "answer": "", "answerIndex": 0,
+          "hintZh": "函数调用需要函数名、括号和带引号的字符串。", "hintEn": "A function call needs a name, parentheses, and a quoted string.",
+          "explanationZh": "print(\"Hello\") 使用了正确的函数调用格式，字符串也放在引号中。", "explanationEn": "print(\"Hello\") uses valid function-call syntax and correctly quotes the string."
+        },
+        {
+          "id": "py01_q2", "type": "multiple",
+          "questionZh": "关于 input()，哪些说法正确？（多选）", "questionEn": "Which statements about input() are correct? Select all.",
+          "options": [], "optionsZh": ["它会等待用户输入", "它默认返回字符串", "它自动返回整数", "可以把结果保存到变量"], "optionsEn": ["It waits for user input", "It returns a string by default", "It automatically returns an integer", "Its result can be stored in a variable"],
+          "answer": "", "answerIndices": [0, 1, 3],
+          "hintZh": "即使用户输入 18，input() 得到的仍然是文字。", "hintEn": "Even when a user types 18, input() still returns text.",
+          "explanationZh": "input() 等待输入并返回字符串，返回值可以赋给变量；它不会自动转换为整数。", "explanationEn": "input() waits, returns a string, and can be assigned to a variable. It does not convert to an integer automatically."
+        },
+        {
+          "id": "py01_q3", "type": "single",
+          "questionZh": "# 后面的注释会被 Python 当作代码执行。", "questionEn": "A comment after # is executed as Python code.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "注释是写给读代码的人看的。", "hintEn": "Comments are written for people reading the code.",
+          "explanationZh": "# 后面的注释会被解释器忽略。", "explanationEn": "The interpreter ignores comments after #."
+        },
+        {
+          "id": "py01_q4", "type": "fill",
+          "questionZh": "补全代码：name = ____(\"Your name: \")", "questionEn": "Complete the code: name = ____(\"Your name: \")",
+          "options": [], "answer": "input", "answers": ["input", "input()"],
+          "hintZh": "这个函数会等待键盘输入。", "hintEn": "This function waits for keyboard input.",
+          "explanationZh": "完整函数名是 input；题目括号已给出，因此填写 input 即可。", "explanationEn": "The function is input. Because the parentheses are already shown, input is the clearest answer."
+        }
+      ]
+    },
+    {
+      "id": "python_02",
+      "language": "Python",
+      "level": "零基础 / Beginner",
+      "durationMinutes": 25,
+      "titleZh": "变量、数据类型与类型转换",
+      "titleEn": "Variables, Data Types, and Conversion",
+      "summaryZh": "保存文本和数字，检查类型并安全地转换输入。",
+      "summaryEn": "Store text and numbers, inspect types, and safely convert input.",
+      "objectivesZh": ["掌握 str、int、float 和 bool 四种基础类型", "理解赋值与变量命名规则", "使用 int()、float() 和 str() 转换数据"],
+      "objectivesEn": ["Use the core str, int, float, and bool types", "Understand assignment and variable naming", "Convert data with int(), float(), and str()"],
+      "contentZh": [
+        "变量是指向数据的名称。赋值语句 total = 10 会先计算右侧，再让 total 指向结果。变量名可以包含字母、数字和下划线，但不能以数字开头，也不能使用 if、class 等关键字。",
+        "常见基础类型包括字符串 str、整数 int、浮点数 float 和布尔值 bool。type(value) 可以检查一个值当前的类型。Python 是动态类型语言，同一变量稍后可以指向不同类型，但随意改变类型会降低可读性。",
+        "input() 总是返回字符串。要计算年龄，可以写 age = int(input(\"Age: \"))。int(\"18\") 得到 18，但 int(\"18.5\") 或 int(\"hello\") 会产生 ValueError。",
+        "类型转换应当明确表达意图：float() 适合带小数的数值，str() 把值转成可拼接的文字。也可以使用 f 字符串把变量嵌入文字，例如 f\"{name} is {age}\"。"
+      ],
+      "contentEn": [
+        "A variable is a name that refers to data. In total = 10, Python evaluates the right side and then makes total refer to the result. Names may contain letters, digits, and underscores, but cannot begin with a digit or use keywords such as if and class.",
+        "Common basic types are str, int, float, and bool. type(value) inspects the current type. Python is dynamically typed, so a variable may later refer to another type, but careless type changes make code harder to read.",
+        "input() always returns a string. For arithmetic with an age, use age = int(input(\"Age: \")). int(\"18\") becomes 18, while int(\"18.5\") or int(\"hello\") raises ValueError.",
+        "Conversions should communicate intent: float() handles decimals and str() creates text. An f-string can embed variables directly, as in f\"{name} is {age}\"."
+      ],
+      "example": "name = \"Mina\"\nage_text = \"18\"\nage = int(age_text)\nheight = 1.65\nis_student = True\nprint(f\"{name} is {age}; type={type(age).__name__}\")",
+      "quizzes": [
+        {
+          "id": "py02_q1", "type": "single",
+          "questionZh": "哪个是有效的 Python 变量名？", "questionEn": "Which is a valid Python variable name?",
+          "options": [], "optionsZh": ["2score", "student-name", "student_name", "class"], "optionsEn": ["2score", "student-name", "student_name", "class"],
+          "answer": "", "answerIndex": 2,
+          "hintZh": "下划线可以使用；连字符、数字开头和关键字不可以。", "hintEn": "Underscores are allowed; hyphens, a leading digit, and keywords are not.",
+          "explanationZh": "student_name 符合 snake_case 命名习惯。", "explanationEn": "student_name is valid and follows the snake_case convention."
+        },
+        {
+          "id": "py02_q2", "type": "multiple",
+          "questionZh": "哪些表达式的结果是浮点数 float？（多选）", "questionEn": "Which expressions produce a float? Select all.",
+          "options": [], "optionsZh": ["3.14", "float(\"8\")", "8", "\"3.14\""], "optionsEn": ["3.14", "float(\"8\")", "8", "\"3.14\""],
+          "answer": "", "answerIndices": [0, 1],
+          "hintZh": "小数写法和 float() 转换都会产生浮点数。", "hintEn": "Decimal notation and float() conversion both produce floats.",
+          "explanationZh": "3.14 是 float，float(\"8\") 得到 8.0；8 是 int，\"3.14\" 是 str。", "explanationEn": "3.14 is a float and float(\"8\") is 8.0. The other values are int and str."
+        },
+        {
+          "id": "py02_q3", "type": "single",
+          "questionZh": "bool 类型只有 True 和 False 两种值。", "questionEn": "The bool type has only the values True and False.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 0,
+          "hintZh": "布尔值表示条件是否成立。", "hintEn": "Boolean values represent whether a condition holds.",
+          "explanationZh": "Python 的两个布尔字面量是 True 和 False，首字母必须大写。", "explanationEn": "Python's Boolean literals are True and False, both capitalized."
+        },
+        {
+          "id": "py02_q4", "type": "fill",
+          "questionZh": "把字符串 \"25\" 转成整数：age = ____(\"25\")", "questionEn": "Convert \"25\" to an integer: age = ____(\"25\")",
+          "options": [], "answer": "int", "answers": ["int", "int()"],
+          "hintZh": "整数类型的名称由三个字母组成。", "hintEn": "The integer type name has three letters.",
+          "explanationZh": "int(\"25\") 返回整数 25。", "explanationEn": "int(\"25\") returns the integer 25."
+        }
+      ]
+    },
+    {
+      "id": "python_03",
+      "language": "Python",
+      "level": "初级 / Beginner",
+      "durationMinutes": 25,
+      "titleZh": "运算符与表达式",
+      "titleEn": "Operators and Expressions",
+      "summaryZh": "使用算术、比较和逻辑运算符构造表达式。",
+      "summaryEn": "Build expressions with arithmetic, comparison, and logical operators.",
+      "objectivesZh": ["使用 +、-、*、/、//、% 和 **", "用比较运算符生成布尔结果", "理解 and、or、not 与运算优先级"],
+      "objectivesEn": ["Use +, -, *, /, //, %, and **", "Produce Boolean results with comparisons", "Understand and, or, not, and precedence"],
+      "contentZh": [
+        "表达式由值、变量和运算符组成并计算出一个结果。/ 总是执行普通除法并返回 float；// 是向下取整除法；% 返回余数；** 表示乘方。",
+        "比较运算符 ==、!=、<、<=、>、>= 的结果都是 bool。一个等号 = 是赋值，两个等号 == 才是比较是否相等，这是初学时最常见的错误之一。",
+        "逻辑运算符 and 要求两边都为真，or 只要求至少一边为真，not 会反转真假。可以组合条件，例如 age >= 18 and has_ticket。",
+        "Python 遵守运算优先级：括号、乘方、乘除、加减、比较、not、and、or。代码含义不明显时应主动加括号，而不是依赖读者记忆所有规则。"
+      ],
+      "contentEn": [
+        "An expression combines values, variables, and operators to calculate a result. / performs regular division and returns a float; // performs floor division; % gives the remainder; ** performs exponentiation.",
+        "The comparison operators ==, !=, <, <=, >, and >= return bool. One equals sign assigns, while two equals signs compare equality—an important beginner distinction.",
+        "and requires both sides to be true, or requires at least one true side, and not reverses truth. Conditions can be combined, such as age >= 18 and has_ticket.",
+        "Python precedence applies parentheses, exponentiation, multiplication/division, addition/subtraction, comparisons, not, and, then or. Add parentheses when intent is not obvious."
+      ],
+      "example": "total_seconds = 367\nminutes = total_seconds // 60\nseconds = total_seconds % 60\neligible = minutes >= 5 and seconds < 30\nprint(minutes, seconds)\nprint(\"Eligible:\", eligible)",
+      "quizzes": [
+        {
+          "id": "py03_q1", "type": "single",
+          "questionZh": "17 // 5 的结果是什么？", "questionEn": "What is the result of 17 // 5?",
+          "options": [], "optionsZh": ["2", "3", "3.4", "4"], "optionsEn": ["2", "3", "3.4", "4"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "// 只保留向下取整后的商。", "hintEn": "// keeps the floor-divided quotient.",
+          "explanationZh": "17 除以 5 的商是 3，余数是 2，因此 17 // 5 等于 3。", "explanationEn": "17 divided by 5 has quotient 3 and remainder 2, so 17 // 5 is 3."
+        },
+        {
+          "id": "py03_q2", "type": "multiple",
+          "questionZh": "哪些表达式结果为 True？（多选）", "questionEn": "Which expressions evaluate to True? Select all.",
+          "options": [], "optionsZh": ["5 == 5", "5 != 5", "3 < 7", "not True"], "optionsEn": ["5 == 5", "5 != 5", "3 < 7", "not True"],
+          "answer": "", "answerIndices": [0, 2],
+          "hintZh": "分别计算每个比较，再处理 not。", "hintEn": "Evaluate each comparison and then apply not.",
+          "explanationZh": "5 等于 5，3 小于 7；另外两个表达式为 False。", "explanationEn": "5 equals 5 and 3 is less than 7. The other expressions are False."
+        },
+        {
+          "id": "py03_q3", "type": "single",
+          "questionZh": "= 用于比较两个值是否相等。", "questionEn": "= compares whether two values are equal.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "比较相等需要两个等号。", "hintEn": "Equality comparison needs two equals signs.",
+          "explanationZh": "= 是赋值运算符，== 才是相等比较。", "explanationEn": "= assigns a value; == compares equality."
+        },
+        {
+          "id": "py03_q4", "type": "fill",
+          "questionZh": "求 17 除以 5 的余数：17 ____ 5", "questionEn": "Get the remainder of 17 divided by 5: 17 ____ 5",
+          "options": [], "answer": "%", "answers": ["%"],
+          "hintZh": "这个运算符也叫模运算符。", "hintEn": "This is also called the modulo operator.",
+          "explanationZh": "% 返回除法余数，所以 17 % 5 等于 2。", "explanationEn": "% returns the remainder, so 17 % 5 is 2."
+        }
+      ]
+    },
+    {
+      "id": "python_04",
+      "language": "Python",
+      "level": "初级 / Beginner",
+      "durationMinutes": 30,
+      "titleZh": "条件判断：if、elif 与 else",
+      "titleEn": "Decisions with if, elif, and else",
+      "summaryZh": "根据条件选择不同执行路径。",
+      "summaryEn": "Choose different execution paths based on conditions.",
+      "objectivesZh": ["编写 if/elif/else 分支", "正确使用冒号和四空格缩进", "组合范围条件并避免不可达分支"],
+      "objectivesEn": ["Write if/elif/else branches", "Use colons and four-space indentation", "Combine range checks and avoid unreachable branches"],
+      "contentZh": [
+        "if 语句先计算条件；条件为 True 时执行缩进代码块。elif 提供额外条件，else 处理前面条件都不成立的情况。一个分支链最多只会执行其中一个分支。",
+        "Python 使用缩进表示代码块。if、elif 和 else 行末必须有冒号，块内通常缩进四个空格。混用 Tab 和空格可能导致 IndentationError。",
+        "条件从上到下检查，因此顺序很重要。先写更具体或更严格的条件，例如先检查 score >= 90，再检查 score >= 60；反过来会使高分分支永远无法执行。",
+        "Python 支持链式比较，例如 0 <= score <= 100。空字符串、数字 0、空列表和 None 在条件中都被视为假值，但初学阶段显式比较通常更容易理解。"
+      ],
+      "contentEn": [
+        "An if statement evaluates a condition and runs its indented block when true. elif provides additional conditions, while else handles everything unmatched. At most one branch in a chain runs.",
+        "Python uses indentation to define blocks. if, elif, and else lines end with a colon, and their blocks conventionally use four spaces. Mixing tabs and spaces can cause IndentationError.",
+        "Conditions are checked from top to bottom, so order matters. Put stricter conditions first: check score >= 90 before score >= 60, or the high-score branch becomes unreachable.",
+        "Python supports chained comparisons such as 0 <= score <= 100. Empty strings, zero, empty lists, and None are falsy, though explicit comparisons can be clearer for beginners."
+      ],
+      "example": "score = 82\nif not 0 <= score <= 100:\n    print(\"Invalid score\")\nelif score >= 90:\n    print(\"A\")\nelif score >= 60:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
+      "quizzes": [
+        {
+          "id": "py04_q1", "type": "single",
+          "questionZh": "当 score = 75 时，示例程序输出什么？", "questionEn": "What does the example print when score = 75?",
+          "options": [], "optionsZh": ["Invalid score", "A", "Pass", "Try again"], "optionsEn": ["Invalid score", "A", "Pass", "Try again"],
+          "answer": "", "answerIndex": 2,
+          "hintZh": "75 在有效范围内，不到 90，但达到 60。", "hintEn": "75 is valid, below 90, and at least 60.",
+          "explanationZh": "前两个条件不成立，score >= 60 成立，因此输出 Pass。", "explanationEn": "The first two checks fail and score >= 60 succeeds, so it prints Pass."
+        },
+        {
+          "id": "py04_q2", "type": "multiple",
+          "questionZh": "一个正确的 if 代码块需要哪些内容？（多选）", "questionEn": "What does a valid if block require? Select all.",
+          "options": [], "optionsZh": ["可判断真假的条件", "if 行末的冒号", "块内缩进", "必须包含 else"], "optionsEn": ["A condition with a truth value", "A colon after the if line", "An indented body", "An else branch"],
+          "answer": "", "answerIndices": [0, 1, 2],
+          "hintZh": "else 是可选的。", "hintEn": "else is optional.",
+          "explanationZh": "if 需要条件、冒号和缩进块；else 并非必需。", "explanationEn": "if needs a condition, colon, and indented body. else is not required."
+        },
+        {
+          "id": "py04_q3", "type": "single",
+          "questionZh": "同一个 if/elif/else 链可能同时执行两个分支。", "questionEn": "One if/elif/else chain can execute two branches.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "找到第一个成立条件后会发生什么？", "hintEn": "What happens after the first matching condition?",
+          "explanationZh": "Python 执行第一个成立的分支后跳过该链的其余分支。", "explanationEn": "Python runs the first matching branch and skips the rest of that chain."
+        },
+        {
+          "id": "py04_q4", "type": "fill",
+          "questionZh": "补全范围判断：0 ____ age < 120", "questionEn": "Complete the range check: 0 ____ age < 120",
+          "options": [], "answer": "<=", "answers": ["<="],
+          "hintZh": "年龄为 0 应当有效。", "hintEn": "Age zero should be valid.",
+          "explanationZh": "0 <= age < 120 表示 age 至少为 0 且小于 120。", "explanationEn": "0 <= age < 120 means age is at least zero and below 120."
+        }
+      ]
+    },
+    {
+      "id": "python_05",
+      "language": "Python",
+      "level": "初级 / Beginner",
+      "durationMinutes": 35,
+      "titleZh": "循环：for、while 与 range",
+      "titleEn": "Loops: for, while, and range",
+      "summaryZh": "重复执行任务，控制循环并避免无限循环。",
+      "summaryEn": "Repeat tasks, control loops, and avoid infinite loops.",
+      "objectivesZh": ["使用 for 遍历序列和 range", "使用 while 根据条件重复", "理解 break、continue 与循环变量更新"],
+      "objectivesEn": ["Iterate over sequences and range with for", "Repeat while a condition remains true", "Understand break, continue, and loop updates"],
+      "contentZh": [
+        "for 循环适合遍历已有序列或已知次数。range(stop) 产生从 0 到 stop-1 的整数；range(start, stop, step) 可以设置起点和步长，但 stop 永远不包含在结果中。",
+        "while 在条件为 True 时持续执行，适合次数未知的场景。循环体必须让条件最终变为 False，否则会形成无限循环。计数器常见写法是 count += 1。",
+        "break 会立即结束当前循环，continue 会跳过本次剩余语句并进入下一次迭代。二者应谨慎使用，过多的跳转会让控制流程难以阅读。",
+        "循环可以累加数据，例如 total = total + number。内置 sum()、min()、max() 有时更简洁，但亲手编写累加循环有助于理解状态如何随迭代改变。"
+      ],
+      "contentEn": [
+        "for is ideal for an existing sequence or known number of repetitions. range(stop) produces integers from 0 through stop-1. range(start, stop, step) adds a start and step, but never includes stop.",
+        "while repeats while its condition is true and suits an unknown number of repetitions. Its body must eventually make the condition false or the loop becomes infinite. A common update is count += 1.",
+        "break immediately exits the current loop. continue skips the rest of the current iteration. Use both carefully because excessive jumps make control flow harder to follow.",
+        "Loops can accumulate values with total = total + number. Built-ins such as sum(), min(), and max() may be shorter, but manual accumulation teaches how state changes during iteration."
+      ],
+      "example": "total = 0\nfor number in range(1, 6):\n    if number == 3:\n        continue\n    total += number\nprint(\"Total:\", total)\n\ncountdown = 3\nwhile countdown > 0:\n    print(countdown)\n    countdown -= 1",
+      "quizzes": [
+        {
+          "id": "py05_q1", "type": "single",
+          "questionZh": "list(range(1, 5)) 的结果是什么？", "questionEn": "What is list(range(1, 5))?",
+          "options": [], "optionsZh": ["[1, 2, 3, 4]", "[1, 2, 3, 4, 5]", "[0, 1, 2, 3, 4]", "[1, 5]"], "optionsEn": ["[1, 2, 3, 4]", "[1, 2, 3, 4, 5]", "[0, 1, 2, 3, 4]", "[1, 5]"],
+          "answer": "", "answerIndex": 0,
+          "hintZh": "range 不包含 stop 参数。", "hintEn": "range excludes its stop argument.",
+          "explanationZh": "range(1, 5) 从 1 开始，在 5 之前停止。", "explanationEn": "range(1, 5) starts at 1 and stops before 5."
+        },
+        {
+          "id": "py05_q2", "type": "multiple",
+          "questionZh": "哪些做法可以让 while 循环停止？（多选）", "questionEn": "Which actions can stop a while loop? Select all.",
+          "options": [], "optionsZh": ["让循环条件变为 False", "执行 break", "执行 continue", "永远不更新条件变量"], "optionsEn": ["Make the condition False", "Execute break", "Execute continue", "Never update the condition variable"],
+          "answer": "", "answerIndices": [0, 1],
+          "hintZh": "continue 只是进入下一次迭代。", "hintEn": "continue only moves to the next iteration.",
+          "explanationZh": "条件变为 False 或执行 break 都会停止；continue 不会结束循环。", "explanationEn": "A false condition or break stops the loop. continue does not."
+        },
+        {
+          "id": "py05_q3", "type": "single",
+          "questionZh": "continue 会立即结束整个循环。", "questionEn": "continue immediately ends the entire loop.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "结束循环的是另一个以 b 开头的关键字。", "hintEn": "The keyword that exits begins with b.",
+          "explanationZh": "continue 只跳过当前迭代；break 才会结束循环。", "explanationEn": "continue skips the current iteration; break exits the loop."
+        },
+        {
+          "id": "py05_q4", "type": "fill",
+          "questionZh": "补全计数器自增：count ____ 1", "questionEn": "Complete the counter increment: count ____ 1",
+          "options": [], "answer": "+=", "answers": ["+="],
+          "hintZh": "这是加法与赋值组合的运算符。", "hintEn": "This operator combines addition and assignment.",
+          "explanationZh": "count += 1 等价于 count = count + 1。", "explanationEn": "count += 1 is equivalent to count = count + 1."
+        }
+      ]
+    },
+    {
+      "id": "python_06",
+      "language": "Python",
+      "level": "初级 / Beginner",
+      "durationMinutes": 30,
+      "titleZh": "字符串处理",
+      "titleEn": "Working with Strings",
+      "summaryZh": "索引、切片、格式化并使用常用字符串方法。",
+      "summaryEn": "Index, slice, format, and transform text with string methods.",
+      "objectivesZh": ["使用正负索引和切片读取字符串", "掌握 strip、lower、upper、split 和 replace", "使用 f 字符串生成清晰输出"],
+      "objectivesEn": ["Read strings with positive/negative indices and slices", "Use strip, lower, upper, split, and replace", "Create readable output with f-strings"],
+      "contentZh": [
+        "字符串是不可变的字符序列。索引从 0 开始，text[0] 读取第一个字符，text[-1] 读取最后一个字符。访问超出范围的索引会产生 IndexError。",
+        "切片 text[start:stop:step] 返回新字符串且不包含 stop。text[:3] 取前三个字符，text[::-1] 可以反转字符串。省略边界时 Python 会使用序列起点或终点。",
+        "字符串不可原地修改，但方法会返回新字符串。strip() 去除两端空白，lower()/upper() 改变大小写，replace() 替换内容，split() 拆分为列表，join() 把多个字符串连接起来。",
+        "f 字符串以 f 开头，可以在花括号中放变量或表达式。price = 9.5 时，f\"{price:.2f}\" 会格式化为两位小数 9.50。"
+      ],
+      "contentEn": [
+        "A string is an immutable sequence of characters. Indexing begins at zero: text[0] reads the first character and text[-1] reads the last. An out-of-range index raises IndexError.",
+        "A slice text[start:stop:step] returns a new string and excludes stop. text[:3] takes the first three characters, while text[::-1] reverses a string. Omitted bounds use the start or end.",
+        "Strings cannot be changed in place, but methods return new strings. strip() removes outer whitespace, lower()/upper() change case, replace() substitutes text, split() creates a list, and join() combines strings.",
+        "An f-string begins with f and allows variables or expressions inside braces. With price = 9.5, f\"{price:.2f}\" formats the value as 9.50."
+      ],
+      "example": "raw = \"  Python,Java  \"\nclean = raw.strip()\nlanguages = clean.split(\",\")\nfor language in languages:\n    print(f\"Learning: {language.upper()}\")\nprint(\"First:\", clean[0], \"Last:\", clean[-1])",
+      "quizzes": [
+        {
+          "id": "py06_q1", "type": "single",
+          "questionZh": "当 word = \"Python\" 时，word[-1] 是什么？", "questionEn": "When word = \"Python\", what is word[-1]?",
+          "options": [], "optionsZh": ["P", "y", "n", "Python"], "optionsEn": ["P", "y", "n", "Python"],
+          "answer": "", "answerIndex": 2,
+          "hintZh": "负一索引表示最后一个字符。", "hintEn": "Index -1 means the last character.",
+          "explanationZh": "\"Python\" 的最后一个字符是 n。", "explanationEn": "The last character of \"Python\" is n."
+        },
+        {
+          "id": "py06_q2", "type": "multiple",
+          "questionZh": "哪些字符串方法会返回新字符串？（多选）", "questionEn": "Which string methods return a new string? Select all.",
+          "options": [], "optionsZh": ["strip()", "upper()", "replace()", "append()"], "optionsEn": ["strip()", "upper()", "replace()", "append()"],
+          "answer": "", "answerIndices": [0, 1, 2],
+          "hintZh": "字符串没有 append() 方法。", "hintEn": "Strings do not have append().",
+          "explanationZh": "字符串不可变，strip、upper 和 replace 都返回新字符串。", "explanationEn": "Strings are immutable; strip, upper, and replace each return a new string."
+        },
+        {
+          "id": "py06_q3", "type": "single",
+          "questionZh": "切片 text[0:3] 会包含索引 3 的字符。", "questionEn": "The slice text[0:3] includes the character at index 3.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "切片和 range 都不包含 stop。", "hintEn": "Slices and range both exclude stop.",
+          "explanationZh": "text[0:3] 包含索引 0、1、2，不包含 3。", "explanationEn": "text[0:3] includes indices 0, 1, and 2, but not 3."
+        },
+        {
+          "id": "py06_q4", "type": "fill",
+          "questionZh": "去除字符串两端空白：clean = text.____()", "questionEn": "Remove whitespace from both ends: clean = text.____()",
+          "options": [], "answer": "strip", "answers": ["strip", "strip()"],
+          "hintZh": "该方法名有五个字母。", "hintEn": "The method name has five letters.",
+          "explanationZh": "strip() 去除字符串开头和结尾的空白。", "explanationEn": "strip() removes whitespace from the beginning and end."
+        }
+      ]
+    },
+    {
+      "id": "python_07",
+      "language": "Python",
+      "level": "初级 / Beginner",
+      "durationMinutes": 35,
+      "titleZh": "列表与元组",
+      "titleEn": "Lists and Tuples",
+      "summaryZh": "组织有序数据并选择可变或不可变集合。",
+      "summaryEn": "Organize ordered data and choose mutable or immutable collections.",
+      "objectivesZh": ["创建、索引和切片列表与元组", "安全使用 append、insert、remove、pop 和 sort", "理解可变性、复制与引用"],
+      "objectivesEn": ["Create, index, and slice lists and tuples", "Use append, insert, remove, pop, and sort safely", "Understand mutability, copying, and references"],
+      "contentZh": [
+        "列表用方括号表示，是有序且可变的集合，可以保存不同类型。列表支持索引、切片、len() 和成员运算符 in。append() 在末尾添加一个元素，extend() 添加另一个可迭代对象中的所有元素。",
+        "remove(value) 删除第一个匹配值，不存在时产生 ValueError；pop(index) 删除并返回指定位置元素，默认最后一个。sort() 原地排序并返回 None，sorted(items) 则返回新列表。",
+        "元组使用圆括号，是有序但不可变的集合，适合表示不应改变的记录。单元素元组必须写成 (value,)；逗号才是创建元组的关键。",
+        "赋值 backup = items 不会复制列表，只会创建同一对象的另一个引用。使用 items.copy() 或 items[:] 创建浅复制。嵌套结构需要理解浅复制仍会共享内部对象。"
+      ],
+      "contentEn": [
+        "A list uses square brackets and is ordered and mutable. It may hold mixed types and supports indexing, slicing, len(), and in. append() adds one item at the end; extend() adds every item from another iterable.",
+        "remove(value) deletes the first match and raises ValueError if absent. pop(index) removes and returns an item, defaulting to the last. sort() sorts in place and returns None; sorted(items) returns a new list.",
+        "A tuple uses parentheses and is ordered but immutable, making it useful for records that should not change. A one-item tuple must be written (value,); the comma creates the tuple.",
+        "backup = items does not copy a list; it creates another reference to the same object. Use items.copy() or items[:] for a shallow copy. Nested inner objects remain shared in a shallow copy."
+      ],
+      "example": "scores = [78, 92, 85]\nscores.append(88)\nhighest = max(scores)\nordered = sorted(scores, reverse=True)\nstudent = (\"Ava\", highest)\nprint(\"Scores:\", ordered)\nprint(\"Student:\", student[0], student[1])",
+      "quizzes": [
+        {
+          "id": "py07_q1", "type": "single",
+          "questionZh": "哪个操作会在列表末尾添加一个元素？", "questionEn": "Which operation adds one item to the end of a list?",
+          "options": [], "optionsZh": ["items.append(value)", "items.add(value)", "items.push(value)", "items + value"], "optionsEn": ["items.append(value)", "items.add(value)", "items.push(value)", "items + value"],
+          "answer": "", "answerIndex": 0,
+          "hintZh": "Python 列表方法以 app 开头。", "hintEn": "The Python list method begins with app.",
+          "explanationZh": "append(value) 把单个元素添加到列表末尾。", "explanationEn": "append(value) adds one item to the end of the list."
+        },
+        {
+          "id": "py07_q2", "type": "multiple",
+          "questionZh": "关于列表与元组，哪些说法正确？（多选）", "questionEn": "Which statements about lists and tuples are correct? Select all.",
+          "options": [], "optionsZh": ["列表可变", "元组不可变", "两者都有顺序", "单元素元组写成 (5)"], "optionsEn": ["Lists are mutable", "Tuples are immutable", "Both are ordered", "A one-item tuple is written (5)"],
+          "answer": "", "answerIndices": [0, 1, 2],
+          "hintZh": "单元素元组需要逗号。", "hintEn": "A one-item tuple needs a comma.",
+          "explanationZh": "前三项正确；(5) 只是整数，单元素元组是 (5,)。", "explanationEn": "The first three are true. (5) is just an integer; the tuple is (5,)."
+        },
+        {
+          "id": "py07_q3", "type": "single",
+          "questionZh": "list.sort() 会返回排序后的新列表。", "questionEn": "list.sort() returns a new sorted list.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "比较 sort() 与 sorted()。", "hintEn": "Compare sort() with sorted().",
+          "explanationZh": "sort() 原地修改并返回 None；sorted() 才返回新列表。", "explanationEn": "sort() modifies in place and returns None; sorted() returns a new list."
+        },
+        {
+          "id": "py07_q4", "type": "fill",
+          "questionZh": "创建列表浅复制：backup = items.____()", "questionEn": "Make a shallow list copy: backup = items.____()",
+          "options": [], "answer": "copy", "answers": ["copy", "copy()"],
+          "hintZh": "方法名直接表示“复制”。", "hintEn": "The method name literally means copy.",
+          "explanationZh": "items.copy() 创建一个新的外层列表。", "explanationEn": "items.copy() creates a new outer list."
+        }
+      ]
+    },
+    {
+      "id": "python_08",
+      "language": "Python",
+      "level": "初级 / Beginner",
+      "durationMinutes": 35,
+      "titleZh": "字典与集合",
+      "titleEn": "Dictionaries and Sets",
+      "summaryZh": "使用键值映射和不重复集合组织数据。",
+      "summaryEn": "Organize data with key-value mappings and unique sets.",
+      "objectivesZh": ["创建、读取和更新字典", "使用 get、items、keys 和 values", "用集合去重并执行交集、并集和差集"],
+      "objectivesEn": ["Create, read, and update dictionaries", "Use get, items, keys, and values", "Deduplicate and perform set intersection, union, and difference"],
+      "contentZh": [
+        "字典 dict 保存键值对。键必须可哈希且通常使用字符串、数字或元组；每个键唯一。student[\"name\"] 读取值，键不存在时会产生 KeyError。",
+        "get(key, default) 可以在键缺失时返回默认值而不报错。items() 提供键和值，keys() 提供键，values() 提供值。使用 for key, value in data.items() 可以清晰遍历。",
+        "集合 set 是无序且元素唯一的集合。set(list) 常用于去重；add() 添加元素，discard() 删除元素且不存在时不报错。空集合必须用 set()，因为 {} 表示空字典。",
+        "集合支持数学运算：a | b 是并集，a & b 是交集，a - b 是差集。集合成员查询通常很快，适合大量“是否存在”的检查。"
+      ],
+      "contentEn": [
+        "A dict stores key-value pairs. Keys must be hashable and are often strings, numbers, or tuples; each key is unique. student[\"name\"] reads a value and raises KeyError if the key is absent.",
+        "get(key, default) returns a fallback without an error. items() provides key-value pairs, keys() provides keys, and values() provides values. for key, value in data.items() is a clear traversal pattern.",
+        "A set is unordered and holds unique elements. set(a_list) removes duplicates. add() inserts an item; discard() removes one without an error if absent. An empty set is set(), because {} creates an empty dict.",
+        "Sets support mathematical operations: a | b is union, a & b is intersection, and a - b is difference. Set membership is generally fast and suits repeated existence checks."
+      ],
+      "example": "student = {\"name\": \"Leo\", \"scores\": [80, 92, 80]}\nstudent[\"average\"] = sum(student[\"scores\"]) / len(student[\"scores\"])\nunique_scores = set(student[\"scores\"])\nfor key, value in student.items():\n    print(key, \"=\", value)\nprint(\"Unique:\", unique_scores)",
+      "quizzes": [
+        {
+          "id": "py08_q1", "type": "single",
+          "questionZh": "键可能不存在时，哪种读取方式最安全？", "questionEn": "Which access is safest when a key might be absent?",
+          "options": [], "optionsZh": ["data[\"age\"]", "data.get(\"age\", 0)", "data.age", "get(data, \"age\")"], "optionsEn": ["data[\"age\"]", "data.get(\"age\", 0)", "data.age", "get(data, \"age\")"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "字典的 get 方法可以接收默认值。", "hintEn": "The dictionary get method accepts a default.",
+          "explanationZh": "data.get(\"age\", 0) 在键缺失时返回 0，不产生 KeyError。", "explanationEn": "data.get(\"age\", 0) returns 0 when absent instead of raising KeyError."
+        },
+        {
+          "id": "py08_q2", "type": "multiple",
+          "questionZh": "集合适合哪些任务？（多选）", "questionEn": "Which tasks suit sets? Select all.",
+          "options": [], "optionsZh": ["去除重复值", "快速成员检查", "按位置索引元素", "计算两个集合的交集"], "optionsEn": ["Removing duplicates", "Fast membership checks", "Indexing by position", "Finding an intersection"],
+          "answer": "", "answerIndices": [0, 1, 3],
+          "hintZh": "集合没有稳定的位置索引。", "hintEn": "Sets do not have stable positional indices.",
+          "explanationZh": "集合适合去重、成员查询和集合运算，但不支持按位置索引。", "explanationEn": "Sets suit deduplication, membership, and set operations, but not positional indexing."
+        },
+        {
+          "id": "py08_q3", "type": "single",
+          "questionZh": "{} 会创建一个空集合。", "questionEn": "{} creates an empty set.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "空集合需要调用类型名称。", "hintEn": "An empty set requires calling its type.",
+          "explanationZh": "{} 创建空字典；空集合应写成 set()。", "explanationEn": "{} creates an empty dictionary; use set() for an empty set."
+        },
+        {
+          "id": "py08_q4", "type": "fill",
+          "questionZh": "取得字典的键值对：for key, value in data.____():", "questionEn": "Get dictionary key-value pairs: for key, value in data.____():",
+          "options": [], "answer": "items", "answers": ["items", "items()"],
+          "hintZh": "方法名表示“项目”。", "hintEn": "The method name means items.",
+          "explanationZh": "data.items() 返回可遍历的键值对视图。", "explanationEn": "data.items() returns an iterable view of key-value pairs."
+        }
+      ]
+    },
+    {
+      "id": "python_09",
+      "language": "Python",
+      "level": "中级 / Intermediate",
+      "durationMinutes": 40,
+      "titleZh": "函数、参数与作用域",
+      "titleEn": "Functions, Parameters, and Scope",
+      "summaryZh": "把程序拆成可复用、可测试的小单元。",
+      "summaryEn": "Break programs into reusable, testable units.",
+      "objectivesZh": ["用 def 定义函数并通过 return 返回结果", "使用位置参数、关键字参数和默认值", "理解局部作用域、文档字符串和纯函数"],
+      "objectivesEn": ["Define functions with def and return results", "Use positional, keyword, and default arguments", "Understand local scope, docstrings, and pure functions"],
+      "contentZh": [
+        "函数把一组步骤命名并复用。def 后写函数名和参数，函数体缩进。调用函数时传入的实际值叫实参，定义中的名称叫形参。",
+        "return 会结束函数并把结果交给调用者。没有显式 return 的函数返回 None。通常让函数返回数据比直接 print 更灵活，因为调用者可以选择显示、保存或继续计算。",
+        "默认参数必须放在没有默认值的参数之后。调用时既可以按位置传参，也可以写 name=\"Ava\" 这样的关键字参数。不要把可变列表或字典直接作为默认值，通常应使用 None 后在函数内创建。",
+        "函数内赋值的变量默认是局部变量，离开函数后不可访问。简短文档字符串说明函数用途、参数和返回值。只依赖输入并返回结果的纯函数更容易测试。"
+      ],
+      "contentEn": [
+        "A function names and reuses a sequence of steps. Write def, the function name, and parameters, then indent the body. Values supplied during a call are arguments; names in the definition are parameters.",
+        "return ends the function and gives a result to the caller. A function without explicit return yields None. Returning data is more flexible than printing because callers can display, store, or further calculate it.",
+        "Default parameters follow required parameters. Calls may use position or keywords such as name=\"Ava\". Avoid mutable list or dictionary defaults; use None and create the collection inside instead.",
+        "Variables assigned inside a function are local by default and unavailable afterward. A concise docstring documents purpose, parameters, and return value. Pure functions that depend only on inputs are easier to test."
+      ],
+      "example": "def calculate_average(scores, digits=1):\n    \"\"\"Return the average score rounded to digits places.\"\"\"\n    if not scores:\n        return 0.0\n    average = sum(scores) / len(scores)\n    return round(average, digits)\n\nresult = calculate_average([80, 92, 88], digits=2)\nprint(result)",
+      "quizzes": [
+        {
+          "id": "py09_q1", "type": "single",
+          "questionZh": "没有执行 return 的函数默认返回什么？", "questionEn": "What does a function return when no return runs?",
+          "options": [], "optionsZh": ["0", "False", "None", "空字符串"], "optionsEn": ["0", "False", "None", "An empty string"],
+          "answer": "", "answerIndex": 2,
+          "hintZh": "这是 Python 表示“没有值”的特殊对象。", "hintEn": "It is Python's special object for no value.",
+          "explanationZh": "函数没有显式返回结果时会返回 None。", "explanationEn": "A function without an explicit result returns None."
+        },
+        {
+          "id": "py09_q2", "type": "multiple",
+          "questionZh": "函数的好处包括哪些？（多选）", "questionEn": "What are benefits of functions? Select all.",
+          "options": [], "optionsZh": ["减少重复代码", "分解复杂问题", "便于单独测试", "保证程序永远没有错误"], "optionsEn": ["Reduce duplicated code", "Break down complex problems", "Enable focused testing", "Guarantee a program has no bugs"],
+          "answer": "", "answerIndices": [0, 1, 2],
+          "hintZh": "函数改善结构，但不能保证正确。", "hintEn": "Functions improve structure but cannot guarantee correctness.",
+          "explanationZh": "函数促进复用、分解和测试，但不会自动消除所有错误。", "explanationEn": "Functions aid reuse, decomposition, and testing, but do not automatically eliminate every bug."
+        },
+        {
+          "id": "py09_q3", "type": "single",
+          "questionZh": "return 执行后，函数会继续执行其后面的普通语句。", "questionEn": "After return executes, later ordinary statements in the function still run.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "return 既返回结果也改变控制流程。", "hintEn": "return provides a result and changes control flow.",
+          "explanationZh": "return 会立即结束当前函数。", "explanationEn": "return immediately exits the current function."
+        },
+        {
+          "id": "py09_q4", "type": "fill",
+          "questionZh": "定义函数使用的关键字是 ____。", "questionEn": "The keyword used to define a function is ____.",
+          "options": [], "answer": "def", "answers": ["def"],
+          "hintZh": "它由 define 的前三个字母组成。", "hintEn": "It is the first three letters of define.",
+          "explanationZh": "Python 使用 def name(parameters): 定义函数。", "explanationEn": "Python defines a function with def name(parameters):."
+        }
+      ]
+    },
+    {
+      "id": "python_10",
+      "language": "Python",
+      "level": "中级 / Intermediate",
+      "durationMinutes": 35,
+      "titleZh": "错误、异常与调试",
+      "titleEn": "Errors, Exceptions, and Debugging",
+      "summaryZh": "读懂报错，捕获预期异常并编写可靠程序。",
+      "summaryEn": "Read tracebacks, handle expected exceptions, and build reliable programs.",
+      "objectivesZh": ["区分语法错误、运行时异常和逻辑错误", "使用 try/except/else/finally", "捕获具体异常并通过验证预防错误"],
+      "objectivesEn": ["Distinguish syntax, runtime, and logic errors", "Use try/except/else/finally", "Catch specific exceptions and prevent errors with validation"],
+      "contentZh": [
+        "语法错误表示代码不符合 Python 语法，程序无法开始；运行时异常在执行过程中发生，例如除以零；逻辑错误不会报错，但结果不符合预期。调试首先要准确区分错误类型。",
+        "异常回溯 traceback 从调用过程逐步显示到出错行，最后一行给出异常类型和消息。阅读时通常先看最后一行，再回到自己的代码位置和输入数据。",
+        "try 包含可能失败的代码，except 处理指定异常，else 在没有异常时执行，finally 无论成功失败都会执行。应捕获 ValueError 等具体类型，避免宽泛 except 隐藏真正的程序缺陷。",
+        "异常处理不应替代基本验证。可以先检查分母是否为零、文件路径是否存在。必要时用 raise ValueError(\"message\") 主动拒绝无效数据，并提供有意义的错误消息。"
+      ],
+      "contentEn": [
+        "A syntax error means code cannot be parsed. A runtime exception occurs during execution, such as division by zero. A logic error runs without an exception but produces the wrong result. Debugging begins by identifying the category.",
+        "A traceback shows calls leading to the failing line, ending with the exception type and message. Usually read the final line first, then inspect the relevant location in your code and its input.",
+        "try contains risky code, except handles a specified exception, else runs when no exception occurred, and finally always runs. Catch specific types such as ValueError; a broad except can hide defects.",
+        "Exception handling does not replace validation. Check whether a denominator is zero or a path exists. Use raise ValueError(\"message\") when a function must reject invalid data, and provide useful messages."
+      ],
+      "example": "def read_age(text):\n    try:\n        age = int(text)\n        if age < 0:\n            raise ValueError(\"Age cannot be negative\")\n    except ValueError as error:\n        print(\"Invalid age:\", error)\n        return None\n    else:\n        return age\n    finally:\n        print(\"Validation finished\")\n\nprint(read_age(\"18\"))",
+      "quizzes": [
+        {
+          "id": "py10_q1", "type": "single",
+          "questionZh": "int(\"hello\") 会产生哪种异常？", "questionEn": "Which exception does int(\"hello\") raise?",
+          "options": [], "optionsZh": ["TypeError", "ValueError", "KeyError", "ZeroDivisionError"], "optionsEn": ["TypeError", "ValueError", "KeyError", "ZeroDivisionError"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "类型转换函数可以接收字符串，但这个字符串的值不合法。", "hintEn": "The conversion accepts strings, but this string's value is invalid.",
+          "explanationZh": "\"hello\" 无法解释为整数，因此产生 ValueError。", "explanationEn": "\"hello\" cannot represent an integer, so Python raises ValueError."
+        },
+        {
+          "id": "py10_q2", "type": "multiple",
+          "questionZh": "哪些是良好的异常处理做法？（多选）", "questionEn": "Which are good exception-handling practices? Select all.",
+          "options": [], "optionsZh": ["捕获具体异常类型", "提供清晰错误消息", "用空的 except 隐藏所有错误", "在适当位置先验证输入"], "optionsEn": ["Catch specific exception types", "Provide clear error messages", "Hide every error with a blank except", "Validate input where appropriate"],
+          "answer": "", "answerIndices": [0, 1, 3],
+          "hintZh": "隐藏所有错误会让调试更困难。", "hintEn": "Hiding all errors makes debugging harder.",
+          "explanationZh": "具体捕获、清晰消息和输入验证都有助于可靠性；不应静默吞掉所有异常。", "explanationEn": "Specific catches, clear messages, and validation improve reliability; do not silently swallow every exception."
+        },
+        {
+          "id": "py10_q3", "type": "single",
+          "questionZh": "finally 块只有在发生异常时才执行。", "questionEn": "A finally block runs only when an exception occurs.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "finally 常用于必须完成的清理工作。", "hintEn": "finally is often used for cleanup that must happen.",
+          "explanationZh": "finally 无论 try 成功还是失败都会执行。", "explanationEn": "finally runs whether the try block succeeds or fails."
+        },
+        {
+          "id": "py10_q4", "type": "fill",
+          "questionZh": "主动产生异常使用关键字 ____。", "questionEn": "Use the keyword ____ to deliberately raise an exception.",
+          "options": [], "answer": "raise", "answers": ["raise"],
+          "hintZh": "英文含义是“抛出、举起”。", "hintEn": "The word means to lift or trigger.",
+          "explanationZh": "raise ValueError(\"message\") 可以主动拒绝无效输入。", "explanationEn": "raise ValueError(\"message\") deliberately rejects invalid input."
+        }
+      ]
+    },
+    {
+      "id": "python_11",
+      "language": "Python",
+      "level": "中级 / Intermediate",
+      "durationMinutes": 40,
+      "titleZh": "文件、路径与 JSON",
+      "titleEn": "Files, Paths, and JSON",
+      "summaryZh": "安全读写文本文件，并保存结构化 JSON 数据。",
+      "summaryEn": "Read and write text safely and persist structured JSON data.",
+      "objectivesZh": ["使用 with open() 安全管理文件", "理解读取、写入、追加模式和 UTF-8", "用 json.load/dump 保存字典与列表"],
+      "objectivesEn": ["Manage files safely with with open()", "Understand read, write, append modes, and UTF-8", "Persist dictionaries and lists with json.load/dump"],
+      "contentZh": [
+        "open(path, mode, encoding) 打开文件。常用模式 r 读取、w 覆盖写入、a 追加、x 只在新文件时创建。处理中文文本时应明确 encoding=\"utf-8\"。",
+        "with open(...) as file 会在代码块结束时自动关闭文件，即使发生异常也能释放资源。read() 读取全部内容，readline() 读取一行，直接遍历文件适合逐行处理大文件。",
+        "pathlib.Path 提供跨平台路径操作。Path(\"data\") / \"scores.json\" 比手动拼接斜杠更可靠；exists() 检查存在，mkdir(parents=True, exist_ok=True) 创建目录。",
+        "JSON 可以保存字典、列表、字符串、数字、布尔值和 null。json.dump(data, file, ensure_ascii=False, indent=2) 写入易读 JSON；json.load(file) 恢复 Python 数据。JSON 不能直接保存任意自定义对象。"
+      ],
+      "contentEn": [
+        "open(path, mode, encoding) opens a file. Common modes are r for reading, w for overwrite, a for append, and x for create-only. Specify encoding=\"utf-8\" for portable text.",
+        "with open(...) as file automatically closes the file when the block ends, even after an exception. read() reads all content, readline() reads one line, and direct iteration handles large files line by line.",
+        "pathlib.Path offers cross-platform path handling. Path(\"data\") / \"scores.json\" is more reliable than manually joining slashes. exists() checks existence and mkdir(parents=True, exist_ok=True) creates directories.",
+        "JSON stores dictionaries, lists, strings, numbers, booleans, and null. json.dump(data, file, ensure_ascii=False, indent=2) writes readable JSON; json.load(file) restores Python data. Arbitrary custom objects are not directly supported."
+      ],
+      "example": "import json\nfrom pathlib import Path\n\npath = Path(\"progress.json\")\ndata = {\"completed\": [\"python_01\"], \"score\": 90}\nwith path.open(\"w\", encoding=\"utf-8\") as file:\n    json.dump(data, file, ensure_ascii=False, indent=2)\nwith path.open(\"r\", encoding=\"utf-8\") as file:\n    loaded = json.load(file)\nprint(loaded[\"score\"])",
+      "quizzes": [
+        {
+          "id": "py11_q1", "type": "single",
+          "questionZh": "哪个文件模式会覆盖原有内容？", "questionEn": "Which file mode overwrites existing content?",
+          "options": [], "optionsZh": ["r", "w", "a", "x"], "optionsEn": ["r", "w", "a", "x"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "这个字母来自 write。", "hintEn": "This letter comes from write.",
+          "explanationZh": "w 模式会清空已有文件后写入；使用前应确认这是预期行为。", "explanationEn": "w clears an existing file before writing, so use it intentionally."
+        },
+        {
+          "id": "py11_q2", "type": "multiple",
+          "questionZh": "使用 with open(...) 的好处有哪些？（多选）", "questionEn": "What are benefits of with open(...)? Select all.",
+          "options": [], "optionsZh": ["自动关闭文件", "异常时也能释放资源", "让所有文件永远不出错", "使资源生命周期清晰"], "optionsEn": ["Automatically closes the file", "Releases the resource after exceptions", "Prevents every possible file error", "Makes the resource lifetime clear"],
+          "answer": "", "answerIndices": [0, 1, 3],
+          "hintZh": "上下文管理器负责关闭资源，但不能保证磁盘和权限正常。", "hintEn": "The context manager closes resources but cannot guarantee disks or permissions.",
+          "explanationZh": "with 自动管理关闭并让使用范围清晰，但不会消除所有 I/O 错误。", "explanationEn": "with manages closing and clarifies scope, but does not eliminate all I/O errors."
+        },
+        {
+          "id": "py11_q3", "type": "single",
+          "questionZh": "json.load(file) 用于从文件读取 JSON。", "questionEn": "json.load(file) reads JSON from a file.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 0,
+          "hintZh": "load 是加载，dump 是写出。", "hintEn": "load reads; dump writes.",
+          "explanationZh": "json.load 从文件对象反序列化 JSON，json.dump 则写入文件。", "explanationEn": "json.load deserializes from a file object; json.dump writes to one."
+        },
+        {
+          "id": "py11_q4", "type": "fill",
+          "questionZh": "追加文件内容应使用模式 \"____\"。", "questionEn": "Use mode \"____\" to append to a file.",
+          "options": [], "answer": "a", "answers": ["a", "'a'", "\"a\""],
+          "hintZh": "它是 append 的首字母。", "hintEn": "It is the first letter of append.",
+          "explanationZh": "a 模式在文件末尾追加，而不会清空已有内容。", "explanationEn": "Mode a appends at the end without clearing existing content."
+        }
+      ]
+    },
+    {
+      "id": "python_12",
+      "language": "Python",
+      "level": "中级 / Intermediate",
+      "durationMinutes": 45,
+      "titleZh": "类、对象与课程项目",
+      "titleEn": "Classes, Objects, and a Course Project",
+      "summaryZh": "使用面向对象方法构建可扩展的学习记录程序。",
+      "summaryEn": "Build an extensible learning tracker with object-oriented design.",
+      "objectivesZh": ["区分类、对象、属性和方法", "使用 __init__ 初始化实例并理解 self", "将数据与行为组合成一个小型课程项目"],
+      "objectivesEn": ["Distinguish classes, objects, attributes, and methods", "Initialize instances with __init__ and understand self", "Combine data and behavior in a small course project"],
+      "contentZh": [
+        "类是创建对象的蓝图，对象是类的实例。属性保存对象状态，方法定义对象行为。class 名称通常使用 PascalCase，例如 LearningRecord。",
+        "__init__ 在创建实例后立即初始化属性。self 表示当前实例，实例方法的第一个参数必须接收它。self.name = name 把传入参数保存为该对象独有的状态。",
+        "封装意味着把相关数据与操作放在一起，并通过方法维护有效状态。方法可以验证输入，例如分数必须在 0 到 100 之间，而不是让外部任意修改内部列表。",
+        "课程项目可以建立 LearningRecord：保存学习者名称和完成课程列表，提供 complete()、progress() 与 to_dict() 方法，再用上一章的 JSON 保存。先做最小版本，再通过测试逐步扩展。"
+      ],
+      "contentEn": [
+        "A class is a blueprint for objects; an object is an instance. Attributes store state and methods define behavior. Class names conventionally use PascalCase, such as LearningRecord.",
+        "__init__ initializes attributes immediately after instance creation. self represents the current instance and must be the first parameter of instance methods. self.name = name stores instance-specific state.",
+        "Encapsulation groups related data and operations and uses methods to preserve valid state. A method can validate that a score is between 0 and 100 instead of allowing arbitrary external changes.",
+        "For a course project, build LearningRecord with a learner name and completed lessons. Add complete(), progress(), and to_dict(), then persist the result as JSON from the previous lesson. Start small and expand with tests."
+      ],
+      "example": "class LearningRecord:\n    def __init__(self, learner, total_lessons):\n        self.learner = learner\n        self.total_lessons = total_lessons\n        self.completed = set()\n\n    def complete(self, lesson_id):\n        self.completed.add(lesson_id)\n\n    def progress(self):\n        return len(self.completed) / self.total_lessons\n\nrecord = LearningRecord(\"Mina\", 12)\nrecord.complete(\"python_01\")\nprint(f\"Progress: {record.progress():.0%}\")",
+      "quizzes": [
+        {
+          "id": "py12_q1", "type": "single",
+          "questionZh": "类创建出来的具体值称为什么？", "questionEn": "What is a concrete value created from a class called?",
+          "options": [], "optionsZh": ["模块", "实例（对象）", "参数", "异常"], "optionsEn": ["Module", "Instance (object)", "Parameter", "Exception"],
+          "answer": "", "answerIndex": 1,
+          "hintZh": "类是蓝图，这个值是蓝图的具体实例。", "hintEn": "The class is a blueprint; the value is a concrete instance.",
+          "explanationZh": "调用类会创建该类的实例，也称对象。", "explanationEn": "Calling a class creates an instance of that class, also called an object."
+        },
+        {
+          "id": "py12_q2", "type": "multiple",
+          "questionZh": "关于 self，哪些说法正确？（多选）", "questionEn": "Which statements about self are correct? Select all.",
+          "options": [], "optionsZh": ["表示当前实例", "用于访问实例属性", "实例方法通常把它作为第一个参数", "它是 Python 保留关键字，不能改名"], "optionsEn": ["It represents the current instance", "It accesses instance attributes", "It is normally the first instance-method parameter", "It is a reserved keyword and cannot be renamed"],
+          "answer": "", "answerIndices": [0, 1, 2],
+          "hintZh": "self 是强烈约定的名称，但不是语法关键字。", "hintEn": "self is a strong convention, not a language keyword.",
+          "explanationZh": "self 代表当前实例并访问其状态；名称理论上可改，但绝不建议违反约定。", "explanationEn": "self represents and accesses the instance. Its name can technically change, but convention should be followed."
+        },
+        {
+          "id": "py12_q3", "type": "single",
+          "questionZh": "__init__ 的主要职责是初始化新对象的状态。", "questionEn": "The main role of __init__ is to initialize a new object's state.",
+          "options": [], "optionsZh": ["正确", "错误"], "optionsEn": ["True", "False"],
+          "answer": "", "answerIndex": 0,
+          "hintZh": "它通常为 self.name 等属性赋初值。", "hintEn": "It commonly gives initial values to attributes such as self.name.",
+          "explanationZh": "__init__ 在实例创建后设置初始属性。", "explanationEn": "__init__ sets initial attributes after the instance is created."
+        },
+        {
+          "id": "py12_q4", "type": "fill",
+          "questionZh": "定义类使用关键字 ____。", "questionEn": "Use the keyword ____ to define a class.",
+          "options": [], "answer": "class", "answers": ["class"],
+          "hintZh": "关键字与“类”的英文相同。", "hintEn": "The keyword is the English word for this concept.",
+          "explanationZh": "Python 使用 class LearningRecord: 定义类。", "explanationEn": "Python defines a class with class LearningRecord:."
+        }
+      ]
+    }
+  ]
+}

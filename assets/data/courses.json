@@ -1,0 +1,95 @@
+{
+  "courses": [
+    {
+      "id": "python_01",
+      "language": "Python",
+      "level": "Beginner",
+      "titleZh": "输出与第一个程序",
+      "titleEn": "Output and Your First Program",
+      "summaryZh": "使用 print 显示文字。",
+      "summaryEn": "Display text with print.",
+      "contentZh": ["Python 使用 print() 把内容显示在屏幕上。", "文字需要放在英文引号中。程序从上到下依次执行。"],
+      "contentEn": ["Python uses print() to display content on the screen.", "Text goes inside quotes. Statements run from top to bottom."],
+      "example": "print(\"Hello, world!\")\nprint(\"I am learning Python\")",
+      "quizzes": [
+        {
+          "id": "py01_q1", "type": "single",
+          "questionZh": "哪个函数用于显示内容？", "questionEn": "Which function displays content?",
+          "options": ["print", "input", "show"], "answer": "print",
+          "hintZh": "示例代码的第一部分就是函数名。", "hintEn": "Look at the first part of the example.",
+          "explanationZh": "print() 是 Python 的内置输出函数。", "explanationEn": "print() is Python's built-in output function."
+        },
+        {
+          "id": "py01_q2", "type": "fill",
+          "questionZh": "补全：____(\"Hi\")", "questionEn": "Complete: ____(\"Hi\")",
+          "options": [], "answer": "print",
+          "hintZh": "它以字母 p 开头。", "hintEn": "It starts with p.",
+          "explanationZh": "完整代码是 print(\"Hi\")。", "explanationEn": "The complete code is print(\"Hi\")."
+        }
+      ]
+    },
+    {
+      "id": "python_02",
+      "language": "Python",
+      "level": "Beginner",
+      "titleZh": "变量与数据类型",
+      "titleEn": "Variables and Data Types",
+      "summaryZh": "用变量保存文字和数字。",
+      "summaryEn": "Store text and numbers in variables.",
+      "contentZh": ["变量是数据的名字。等号把右侧的值保存到左侧变量。", "字符串使用引号，整数不使用引号。"],
+      "contentEn": ["A variable is a name for data. The equals sign stores the value on the right.", "Strings use quotes; integers do not."],
+      "example": "name = \"Alex\"\nage = 18\nprint(name)",
+      "quizzes": [
+        {
+          "id": "py02_q1", "type": "single",
+          "questionZh": "哪个是有效的变量名？", "questionEn": "Which is a valid variable name?",
+          "options": ["2name", "student_name", "first-name"], "answer": "student_name",
+          "hintZh": "变量名不能以数字开头，也不能有连字符。", "hintEn": "A name cannot start with a number or contain a hyphen.",
+          "explanationZh": "student_name 使用了允许的下划线。", "explanationEn": "student_name uses an allowed underscore."
+        }
+      ]
+    },
+    {
+      "id": "java_01",
+      "language": "Java",
+      "level": "Beginner",
+      "titleZh": "输出与主方法",
+      "titleEn": "Output and the Main Method",
+      "summaryZh": "认识 Java 程序结构并输出文字。",
+      "summaryEn": "Learn Java structure and display text.",
+      "contentZh": ["Java 程序从 main 方法开始运行。", "System.out.println() 输出一行文字，语句以分号结束。"],
+      "contentEn": ["A Java program starts in the main method.", "System.out.println() prints a line, and statements end with semicolons."],
+      "example": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Hello, Java!\");\n  }\n}",
+      "quizzes": [
+        {
+          "id": "java01_q1", "type": "single",
+          "questionZh": "Java 语句通常用什么结尾？", "questionEn": "What normally ends a Java statement?",
+          "options": [".", ";", ":"], "answer": ";",
+          "hintZh": "它由一个点和一个逗号组合而来。", "hintEn": "It looks like a dot above a comma.",
+          "explanationZh": "Java 的语句通常以分号结束。", "explanationEn": "Java statements normally end with a semicolon."
+        }
+      ]
+    },
+    {
+      "id": "java_02",
+      "language": "Java",
+      "level": "Beginner",
+      "titleZh": "变量与基本类型",
+      "titleEn": "Variables and Primitive Types",
+      "summaryZh": "声明 int、double 和 boolean。",
+      "summaryEn": "Declare int, double, and boolean values.",
+      "contentZh": ["Java 变量需要先声明类型。int 保存整数，double 保存小数。", "boolean 只有 true 和 false 两个值。"],
+      "contentEn": ["Java variables declare their type first. int stores whole numbers and double stores decimals.", "A boolean is either true or false."],
+      "example": "int age = 18;\ndouble score = 92.5;\nboolean passed = true;",
+      "quizzes": [
+        {
+          "id": "java02_q1", "type": "single",
+          "questionZh": "哪个类型用于保存整数？", "questionEn": "Which type stores whole numbers?",
+          "options": ["int", "double", "boolean"], "answer": "int",
+          "hintZh": "它是 integer 的缩写。", "hintEn": "It is short for integer.",
+          "explanationZh": "int 用于保存整数。", "explanationEn": "int stores whole numbers."
+        }
+      ]
+    }
+  ]
+}
