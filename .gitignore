@@ -1,0 +1,9 @@
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+firebase_config.json
+coverage/
+.idea/
+*.log
