@@ -28,3 +28,4 @@ flutter:
     - assets/data/python_courses.json
     - assets/data/python_foundation_expansion.json
     - assets/data/python_advanced_courses.json
+    - assets/data/java_courses.json
