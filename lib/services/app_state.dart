@@ -30,10 +30,13 @@ class AppState extends ChangeNotifier {
         .loadString('assets/data/python_foundation_expansion.json');
     final advancedRaw = await rootBundle
         .loadString('assets/data/python_advanced_courses.json');
+    final javaRaw =
+        await rootBundle.loadString('assets/data/java_courses.json');
     final baseDecoded = jsonDecode(baseRaw) as Map<String, dynamic>;
     final pythonDecoded = jsonDecode(pythonRaw) as Map<String, dynamic>;
     final foundationDecoded = jsonDecode(foundationRaw) as Map<String, dynamic>;
     final advancedDecoded = jsonDecode(advancedRaw) as Map<String, dynamic>;
+    final javaDecoded = jsonDecode(javaRaw) as Map<String, dynamic>;
     final pythonItems = [
       ...(pythonDecoded['courses'] as List),
       ...(foundationDecoded['courses'] as List),
@@ -42,11 +45,14 @@ class AppState extends ChangeNotifier {
     final pythonCourses = pythonItems
         .map((item) => Course.fromJson(item as Map<String, dynamic>))
         .toList();
+    final javaCourses = (javaDecoded['courses'] as List)
+        .map((item) => Course.fromJson(item as Map<String, dynamic>))
+        .toList();
     final otherCourses = (baseDecoded['courses'] as List)
         .map((item) => Course.fromJson(item as Map<String, dynamic>))
-        .where((course) => course.language != 'Python')
+        .where((course) => course.language != 'Python' && course.language != 'Java')
         .toList();
-    courses = [...pythonCourses, ...otherCourses];
+    courses = [...pythonCourses, ...javaCourses, ...otherCourses];
     final prefs = await SharedPreferences.getInstance();
     isChinese = prefs.getBool('isChinese') ?? true;
     completed = (prefs.getStringList('completed') ?? []).toSet();
@@ -100,6 +106,15 @@ class AppState extends ChangeNotifier {
       }
     }
     return result;
+  }
+
+  Course? nextCourseFor(Course current) {
+    final sameLanguage = courses
+        .where((course) => course.language == current.language)
+        .toList();
+    final index = sameLanguage.indexWhere((course) => course.id == current.id);
+    if (index < 0 || index + 1 >= sameLanguage.length) return null;
+    return sameLanguage[index + 1];
   }
 
   Future<void> toggleLanguage() async {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/course.dart';
 import '../services/app_state.dart';
+import 'lesson_screen.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key, required this.state, required this.course});
@@ -17,6 +18,7 @@ class _QuizScreenState extends State<QuizScreen> {
   final input = TextEditingController();
   bool? correct;
   bool showExplanation = false;
+  bool completedView = false;
 
   @override
   void initState() {
@@ -40,10 +42,7 @@ class _QuizScreenState extends State<QuizScreen> {
   void next() {
     if (index == sessionQuizzes.length - 1) {
       widget.state.completeCourse(widget.course.id);
-      Navigator.pop(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(widget.state.t('课程已完成！', 'Lesson completed!'))),
-      );
+      setState(() => completedView = true);
       return;
     }
     setState(() {
@@ -58,6 +57,7 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
     final s = widget.state;
+    if (completedView) return _buildCompletionView(context, s);
     final quiz = sessionQuizzes[index];
     final question = s.isChinese ? quiz.questionZh : quiz.questionEn;
     final options = quiz.localizedOptions(s.isChinese);
@@ -161,6 +161,109 @@ class _QuizScreenState extends State<QuizScreen> {
               index == sessionQuizzes.length - 1 ? s.t('完成', 'Finish') : s.t('下一题', 'Next'))),
           ],
         ],
+      ),
+    );
+  }
+
+  Widget _buildCompletionView(BuildContext context, AppState state) {
+    final nextCourse = state.nextCourseFor(widget.course);
+    final nextTitle = nextCourse == null
+        ? ''
+        : (state.isChinese ? nextCourse.titleZh : nextCourse.titleEn);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(state.t('练习完成', 'Practice complete')),
+      ),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(28),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.celebration_outlined,
+                      size: 72,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    const SizedBox(height: 18),
+                    Text(
+                      state.t('本节练习已完成！', 'Lesson practice completed!'),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      nextCourse == null
+                          ? state.t(
+                              '你已经完成这个语言的全部课程。',
+                              'You completed all lessons for this language.',
+                            )
+                          : state.t(
+                              '准备好继续学习下一阶段了吗？',
+                              'Ready to continue to the next stage?',
+                            ),
+                      textAlign: TextAlign.center,
+                    ),
+                    if (nextCourse != null) ...[
+                      const SizedBox(height: 16),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .secondaryContainer,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          '${state.t('下一节：', 'Next: ')}$nextTitle',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 24),
+                    if (nextCourse != null)
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          onPressed: () => Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => LessonScreen(
+                                state: state,
+                                course: nextCourse,
+                              ),
+                            ),
+                          ),
+                          icon: const Icon(Icons.arrow_forward),
+                          label: Text(
+                            state.t('进入下一阶段', 'Continue to next stage'),
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: Text(
+                          state.t('返回课程', 'Back to courses'),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

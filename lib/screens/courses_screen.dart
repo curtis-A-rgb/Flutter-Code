@@ -30,22 +30,24 @@ class _CoursesScreenState extends State<CoursesScreen> {
             ButtonSegment(value: 'Java', label: Text('Java')),
           ],
           selected: {language},
-          onSelectionChanged: (value) => setState(() => language = value.first),
+            onSelectionChanged: (value) => setState(() {
+              language = value.first;
+              track = 'all';
+            }),
+          ),
+      ),
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: Row(
+          children: [
+            _TrackChip(value: 'all', label: s.t('全部', 'All'), selected: track, onSelected: _selectTrack),
+            _TrackChip(value: 'foundation', label: s.t('基础', 'Foundation'), selected: track, onSelected: _selectTrack),
+            _TrackChip(value: 'advanced', label: s.t('进阶', 'Advanced'), selected: track, onSelected: _selectTrack),
+            _TrackChip(value: 'project', label: s.t('项目', 'Projects'), selected: track, onSelected: _selectTrack),
+          ],
         ),
       ),
-      if (language == 'Python')
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-          child: Row(
-            children: [
-              _TrackChip(value: 'all', label: s.t('全部', 'All'), selected: track, onSelected: _selectTrack),
-              _TrackChip(value: 'foundation', label: s.t('基础', 'Foundation'), selected: track, onSelected: _selectTrack),
-              _TrackChip(value: 'advanced', label: s.t('进阶', 'Advanced'), selected: track, onSelected: _selectTrack),
-              _TrackChip(value: 'project', label: s.t('项目', 'Projects'), selected: track, onSelected: _selectTrack),
-            ],
-          ),
-        ),
       Expanded(
         child: ListView.builder(
           padding: const EdgeInsets.symmetric(horizontal: 16),
